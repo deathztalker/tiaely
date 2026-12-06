@@ -141,6 +141,10 @@ const els = {
   heroModeNote: document.getElementById('hero-mode-note'),
   repeatLastOrderBtn: document.getElementById('repeat-last-order-btn'),
   shareSiteBtn: document.getElementById('share-site-btn'),
+  copyAddressBtn: document.getElementById('copy-address-btn'),
+  checkoutMiniBar: document.getElementById('checkout-mini-bar'),
+  checkoutMiniCount: document.getElementById('checkout-mini-count'),
+  checkoutMiniSubtotal: document.getElementById('checkout-mini-subtotal'),
   destacadosSection: document.getElementById('destacados'),
   siteHeader: document.querySelector('.site-header'),
   scrollProgress: document.getElementById('scroll-progress'),
@@ -329,7 +333,7 @@ const renderHeroFulfillment = () => {
     els.heroModeNote.textContent =
       state.fulfillmentMode === 'delivery'
         ? 'Despacho en La Campiña ($1.000) · Gratis sobre $12.000'
-        : 'Retiro rápido en Calle Nueve Oriente (15–20 min)';
+        : 'Pasas directo por 9 Oriente (listo en 15–20 min)';
   }
   if (els.repeatLastOrderBtn) {
     els.repeatLastOrderBtn.hidden = orderHistory.length === 0;
@@ -481,7 +485,7 @@ const renderMenu = () => {
         ? `<span class="bread-pill-inline">${escapeHtml(activeBread.shortLabel)}</span>`
         : '';
       const customizeBtn = item.supportsExtras
-        ? `<button class="customize-btn" type="button" data-customize="${escapeHtml(item.id)}">Personalizar</button>`
+        ? `<button class="customize-btn" type="button" data-customize="${escapeHtml(item.id)}">A tu pinta</button>`
         : '';
 
       const qtyOrAdd =
@@ -496,7 +500,7 @@ const renderMenu = () => {
           : `<button class="add-btn" type="button" data-quick-inc="${escapeHtml(item.id)}">+ Agregar</button>`;
 
       return `
-        <article class="menu-card spotlight-card" style="--stagger: ${Math.min(index, 6)};">
+        <article class="menu-card spotlight-card menu-card-enter ${totalQty > 0 ? 'in-cart' : ''}" style="--stagger: ${Math.min(index, 6)};">
           <div class="menu-card-media" role="button" tabindex="0" data-preview-item="${escapeHtml(item.id)}" aria-label="Ver foto ampliada de ${escapeHtml(item.name)}">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" width="688" height="384" decoding="async" />
             ${badgeHtml}
@@ -732,6 +736,23 @@ const renderCheckout = () => {
     btn.classList.toggle('is-done', s < state.step);
   });
 
+  // Mini barra de resumen en pasos 2 y 3 + sincronización de botones en Bento
+  if (els.checkoutMiniBar) {
+    els.checkoutMiniBar.hidden = !(state.step === 2 || state.step === 3) || totals.itemCount === 0;
+    if (els.checkoutMiniCount) {
+      els.checkoutMiniCount.textContent =
+        totals.itemCount === 1 ? 'Llevas 1 producto' : `Llevas ${totals.itemCount} productos`;
+    }
+    if (els.checkoutMiniSubtotal) {
+      els.checkoutMiniSubtotal.textContent = `Subtotal: ${formatCLP(totals.subtotal)}`;
+    }
+  }
+
+  document.querySelectorAll('#destacados [data-quick-inc]').forEach((btn) => {
+    const qty = getItemQtyInCart(btn.dataset.quickInc);
+    btn.textContent = qty > 0 ? `+ Agregar (${qty} en pedido)` : '+ Agregar';
+  });
+
   // Banner envío gratis La Campiña
   if (els.freeDeliveryBanner) {
     const showBanner = totals.itemCount > 0;
@@ -743,7 +764,7 @@ const renderCheckout = () => {
 
       if (totals.subtotal >= threshold) {
         els.freeDeliveryText.innerHTML =
-          '¡Desbloqueaste <strong>envío gratis</strong> en sector La Campiña!';
+          '¡Tienes <strong>envío gratis</strong> en el sector de La Campiña!';
       } else {
         const diff = threshold - totals.subtotal;
         els.freeDeliveryText.innerHTML = `Te faltan <strong>${formatCLP(diff)}</strong> para envío gratis en La Campiña (o retira gratis en el local).`;
@@ -1082,6 +1103,17 @@ els.shareSiteBtn?.addEventListener('click', async () => {
     showToast('Enlace del local copiado para compartir');
   } catch {
     showToast(shareUrl);
+  }
+});
+
+// Copiar dirección en Ubicación
+els.copyAddressBtn?.addEventListener('click', async () => {
+  const addr = 'Calle Nueve Oriente, La Campiña, Talca';
+  try {
+    await navigator.clipboard.writeText(addr);
+    showToast('Dirección copiada: Calle Nueve Oriente, La Campiña');
+  } catch {
+    showToast(addr);
   }
 });
 

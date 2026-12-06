@@ -334,12 +334,12 @@ export function buildOrderTicketText(payload) {
     PAYMENT_METHODS.find((p) => p.id === paymentMethod) || PAYMENT_METHODS[0];
 
   const out = [
-    `*PEDIDO ${orderCode} — ${BUSINESS.name}*`,
+    `Hola Tía Eli, te dejo mi pedido (*${orderCode}*):`,
     `Fecha: ${dateText} · ${clockText} hrs`,
     '',
     fulfillmentMode === 'delivery'
-      ? `*Modalidad:* DELIVERY (${totals.zone.name} · est. ${totals.zone.eta})`
-      : `*Modalidad:* RETIRO EN LOCAL (${BUSINESS.locationShort})`,
+      ? `*Entrega:* DESPACHO A DOMICILIO (${totals.zone.name} · est. ${totals.zone.eta})`
+      : `*Entrega:* RETIRO EN EL LOCAL (${BUSINESS.locationShort})`,
   ];
 
   if (fulfillmentMode === 'retiro') {
@@ -416,7 +416,7 @@ export function buildOrderTicketText(payload) {
   }
 
   out.push('');
-  out.push('¿Me confirmas el pedido y el tiempo? ¡Gracias!');
+  out.push('¿Me confirmas si está todo ok y cuánto demora? ¡Muchas gracias!');
 
   return out.join('\n');
 }

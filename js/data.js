@@ -96,15 +96,15 @@ export const PAYMENT_METHODS = [
 export const BREAD_STYLES = [
   {
     id: 'vapor',
-    label: 'Pan al vapor (estilo Talca)',
-    shortLabel: 'Pan al vapor',
-    description: 'Blandito y calentito a baño maría, el clásico sello talquino.',
+    label: 'Pan a baño maría (Talca)',
+    shortLabel: 'Pan a baño maría',
+    description: 'Blandito y bien calentito al vapor, el clásico talquino.',
   },
   {
     id: 'tostado',
     label: 'Pan tostado en plancha',
     shortLabel: 'Pan tostado',
-    description: 'Con un toque crujiente dorado por fuera.',
+    description: 'Doradito y crujiente en la plancha por fuera.',
   },
 ];
 
@@ -126,20 +126,20 @@ export const ITEM_EXTRAS = {
 
 export const MENU_CATEGORIES = [
   { id: 'all', label: 'Toda la carta' },
-  { id: 'promos', label: 'Promos Bajón' },
+  { id: 'promos', label: 'Promos' },
   { id: 'completos', label: 'Completos y As' },
-  { id: 'churrascos', label: 'Churrascos y Burgers' },
-  { id: 'papas', label: 'Papas y Bajón' },
+  { id: 'churrascos', label: 'Churrascos y Hamburguesas' },
+  { id: 'papas', label: 'Papas y Chorrillanas' },
   { id: 'bebidas', label: 'Bebidas' },
 ];
 
 export const MENU_ITEMS = [
-  // Promos Bajón
+  // Promos
   {
     id: 'promo-bajon-x2',
     category: 'promos',
     name: 'Promo Bajón x2',
-    description: '2 Completos Italianos + 1 porción de papas fritas individuales + 1 bebida lata.',
+    description: '2 Completos Italianos + 1 porción de papas fritas chicas + 1 bebida en lata.',
     price: 5500,
     badge: 'Promo',
     supportsBreadStyle: true,
@@ -149,8 +149,8 @@ export const MENU_ITEMS = [
   {
     id: 'combo-churrasco-full',
     category: 'promos',
-    name: 'Combo Churrasco Full',
-    description: '1 Churrasco Italiano generoso + papas fritas individuales + 1 bebida lata helada.',
+    name: 'Combo Churrasco',
+    description: '1 Churrasco Italiano contundente + papas fritas chicas + 1 bebida en lata bien fría.',
     price: 6800,
     badge: 'Más pedido',
     supportsBreadStyle: true,
@@ -160,8 +160,8 @@ export const MENU_ITEMS = [
   {
     id: 'combo-duo-trasnoche',
     category: 'promos',
-    name: 'Combo Dúo Trasnoche',
-    description: '2 Completos Italianos + 1 Salchipapas Tía Eli + 1 bebida familiar 1.5 L.',
+    name: 'Combo para Compartir',
+    description: '2 Completos Italianos + 1 Salchipapas Tía Eli + 1 bebida de 1.5 L.',
     price: 9500,
     badge: 'Para compartir',
     supportsBreadStyle: true,
@@ -174,7 +174,7 @@ export const MENU_ITEMS = [
     id: 'completo-italiano',
     category: 'completos',
     name: 'Completo Italiano',
-    description: 'Vienesa, abundante palta fresca molida, tomate picado y mayo casera de la casa.',
+    description: 'Vienesa, harta palta molida fresca, tomate picadito y mayo casera.',
     price: 2000,
     badge: 'Favorito',
     supportsBreadStyle: true,
@@ -196,7 +196,7 @@ export const MENU_ITEMS = [
     id: 'completo-clasico',
     category: 'completos',
     name: 'Completo Clásico',
-    description: 'La receta de siempre: vienesa, tomate fresco, chucrut, americana y mayo.',
+    description: 'El de siempre: vienesa, tomate fresco, chucrut, americana y mayo casera.',
     price: 1900,
     badge: null,
     supportsBreadStyle: true,
@@ -207,7 +207,7 @@ export const MENU_ITEMS = [
     id: 'completo-luco',
     category: 'completos',
     name: 'Completo Luco',
-    description: 'Vienesa acompañada de queso mantecoso bien derretido en pan tibio.',
+    description: 'Vienesa con harto queso mantecoso bien derretido en pan calentito.',
     price: 2400,
     badge: null,
     supportsBreadStyle: true,
@@ -218,7 +218,7 @@ export const MENU_ITEMS = [
     id: 'as-italiano',
     category: 'completos',
     name: 'As Italiano',
-    description: 'Carne picada a la plancha en formato completo con palta, tomate y mayo casera.',
+    description: 'Carne picada a la plancha en pan de completo, con harta palta, tomate y mayo casera.',
     price: 3200,
     badge: 'Trasnoche',
     supportsBreadStyle: true,
@@ -226,12 +226,12 @@ export const MENU_ITEMS = [
     image: './assets/menu-churrasco.jpg',
   },
 
-  // Churrascos y Burgers
+  // Churrascos y Hamburguesas
   {
     id: 'churrasco-italiano',
     category: 'churrascos',
     name: 'Churrasco Italiano',
-    description: 'Láminas de carne a la plancha, palta cremosa, tomate fresco y mayonesa casera.',
+    description: 'Churrasco a la plancha bien calentito, con palta cremosa, tomate fresco y mayo casera.',
     price: 4200,
     badge: 'Favorito',
     supportsBreadStyle: true,
@@ -242,7 +242,7 @@ export const MENU_ITEMS = [
     id: 'churrasco-chacarero',
     category: 'churrascos',
     name: 'Churrasco Chacarero',
-    description: 'Carne a la plancha, porotos verdes cocidos, tomate, ají verde opcional y mayo.',
+    description: 'Churrasco a la plancha, porotos verdes, tomate, ají verde a gusto y mayo.',
     price: 4500,
     badge: null,
     supportsBreadStyle: true,
@@ -253,7 +253,7 @@ export const MENU_ITEMS = [
     id: 'barros-luco',
     category: 'churrascos',
     name: 'Barros Luco',
-    description: 'Generosa porción de carne a la plancha con queso fundido en pan calentito.',
+    description: 'Churrasco a la plancha con harto queso derretido en pan tibio.',
     price: 4000,
     badge: null,
     supportsBreadStyle: true,
@@ -264,7 +264,7 @@ export const MENU_ITEMS = [
     id: 'hamburguesa-italiana',
     category: 'churrascos',
     name: 'Hamburguesa Casera Italiana',
-    description: 'Hamburguesa jugosa a la plancha con palta, tomate y mayonesa de la casa.',
+    description: 'Hamburguesa a la plancha con palta fresca, tomate y mayo casera.',
     price: 3500,
     badge: null,
     supportsBreadStyle: true,
@@ -272,12 +272,12 @@ export const MENU_ITEMS = [
     image: './assets/menu-churrasco.jpg',
   },
 
-  // Papas y Bajón
+  // Papas y Chorrillanas
   {
     id: 'papas-individuales',
     category: 'papas',
-    name: 'Papas Fritas Individuales',
-    description: 'Crujientes y doradas al momento, con pocillo de mayo casera o ketchup.',
+    name: 'Papas Fritas Chicas',
+    description: 'Papas fritas recién hechas, bien doraditas, con mayo casera, ketchup o mostaza.',
     price: 2000,
     badge: null,
     supportsBreadStyle: false,
@@ -288,7 +288,7 @@ export const MENU_ITEMS = [
     id: 'salchipapas-tia-eli',
     category: 'papas',
     name: 'Salchipapas Tía Eli',
-    description: 'Papas fritas crujientes con vienesas doradas en rodajas y salsas a elección.',
+    description: 'Papas fritas crujientes con vienesas doradas y salsas a elección.',
     price: 3200,
     badge: 'Trasnoche',
     supportsBreadStyle: false,
@@ -298,8 +298,8 @@ export const MENU_ITEMS = [
   {
     id: 'papas-familiares',
     category: 'papas',
-    name: 'Papas Fritas Familiares',
-    description: 'Porción grande ideal para compartir entre amigos o en familia.',
+    name: 'Papas Fritas Grandes',
+    description: 'Porción grande, ideal para compartir entre varios.',
     price: 3800,
     badge: 'Para compartir',
     supportsBreadStyle: false,
@@ -310,7 +310,7 @@ export const MENU_ITEMS = [
     id: 'chorrillana-barrio',
     category: 'papas',
     name: 'Chorrillana de Barrio',
-    description: 'Base de papas fritas con carne picada, cebolla caramelizada y huevo frito.',
+    description: 'Papas fritas con carne picada a la plancha, cebolla frita y huevo frito encima.',
     price: 5000,
     badge: 'Para compartir',
     supportsBreadStyle: false,
@@ -322,8 +322,8 @@ export const MENU_ITEMS = [
   {
     id: 'agua-jugo',
     category: 'bebidas',
-    name: 'Agua Mineral o Jugo Individual',
-    description: 'Bien helados para acompañar tu pedido.',
+    name: 'Agua Mineral o Jugo',
+    description: 'Bien heladitos para acompañar tu pedido.',
     price: 1000,
     badge: null,
     supportsBreadStyle: false,
@@ -333,8 +333,8 @@ export const MENU_ITEMS = [
   {
     id: 'bebida-lata',
     category: 'bebidas',
-    name: 'Bebida Lata 350 ml',
-    description: 'Variedades clásicas bien frías (consultar sabores disponibles).',
+    name: 'Bebida en Lata 350 ml',
+    description: 'Bien heladita (consulta los sabores del día).',
     price: 1200,
     badge: null,
     supportsBreadStyle: false,
@@ -344,8 +344,8 @@ export const MENU_ITEMS = [
   {
     id: 'bebida-15l',
     category: 'bebidas',
-    name: 'Bebida Familiar 1.5 L',
-    description: 'Ideal para acompañar chorrillanas, papas grandes o combos.',
+    name: 'Bebida 1.5 L',
+    description: 'Para acompañar chorrillanas, papas grandes o promos entre varios.',
     price: 2500,
     badge: null,
     supportsBreadStyle: false,
