@@ -41,6 +41,8 @@ const getDefaultPickupTime = () => {
 };
 
 let lastFocusedEl = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let currentFoodTip = '¿Un Completo por WhatsApp?';
 
 const state = {
   activeCategory: 'all',
@@ -771,7 +773,7 @@ const renderCheckout = () => {
   if (els.headerCartCount) els.headerCartCount.textContent = String(totals.itemCount);
   if (els.cartTotalAmount) els.cartTotalAmount.textContent = formatCLP(totals.total);
   if (els.waTooltip) {
-    els.waTooltip.textContent = totals.itemCount > 0 ? '¿Dudas con tu pedido? Escríbenos' : 'Pedir por WhatsApp';
+    els.waTooltip.textContent = totals.itemCount > 0 ? '¿Dudas con tu pedido? Escríbenos' : currentFoodTip;
   }
 
   if (els.mobileCartBar) {
@@ -1076,6 +1078,12 @@ els.categoryTabs?.addEventListener('click', (event) => {
   state.activeCategory = btn.dataset.category;
   renderCategoryTabs();
   renderMenu();
+  const activeTabBtn = els.categoryTabs.querySelector(`[data-category="${CSS.escape(state.activeCategory)}"]`);
+  activeTabBtn?.scrollIntoView({
+    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    inline: 'center',
+    block: 'nearest',
+  });
 });
 
 els.breadToggle?.addEventListener('click', (event) => {
@@ -1789,7 +1797,6 @@ if (supportsFinePointer) {
 }
 
 // Canvas sutil de brasas / bokeh nocturno (DPR-aware, respeta prefers-reduced-motion y document.hidden)
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (els.emberCanvas && !prefersReducedMotion) {
   const ctx = els.emberCanvas.getContext('2d');
   if (ctx) {
@@ -1895,6 +1902,55 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
+// Rotación animada ("danza") entre todos los alimentos en el globito de WhatsApp
+const initFoodBubbleCarousel = () => {
+  const chatBtn = document.getElementById('completo-chat-btn');
+  if (!chatBtn) return;
+  const foodSprites = Array.from(chatBtn.querySelectorAll('.food-sprite'));
+  if (foodSprites.length === 0) return;
+
+  let activeFoodIdx = 0;
+  currentFoodTip = foodSprites[0].dataset.foodTip || currentFoodTip;
+  if (els.waTooltip && state.lines.length === 0) {
+    els.waTooltip.textContent = currentFoodTip;
+  }
+
+  if (foodSprites.length <= 1 || prefersReducedMotion) return;
+
+  let isPaused = false;
+  chatBtn.addEventListener('mouseenter', () => {
+    isPaused = true;
+  });
+  chatBtn.addEventListener('mouseleave', () => {
+    isPaused = false;
+  });
+  chatBtn.addEventListener('focusin', () => {
+    isPaused = true;
+  });
+  chatBtn.addEventListener('focusout', () => {
+    isPaused = false;
+  });
+
+  window.setInterval(() => {
+    if (document.hidden || isPaused) return;
+    const outgoing = foodSprites[activeFoodIdx];
+    activeFoodIdx = (activeFoodIdx + 1) % foodSprites.length;
+    const incoming = foodSprites[activeFoodIdx];
+
+    outgoing.classList.remove('is-active');
+    outgoing.classList.add('is-leaving');
+    window.setTimeout(() => {
+      outgoing.classList.remove('is-leaving');
+    }, 360);
+
+    incoming.classList.add('is-active');
+    currentFoodTip = incoming.dataset.foodTip || '¿Pedimos por WhatsApp?';
+    if (els.waTooltip && state.lines.length === 0) {
+      els.waTooltip.textContent = currentFoodTip;
+    }
+  }, 3200);
+};
+
 // Inicialización
 loadPersisted();
 populateStaticSelects();
@@ -1904,4 +1960,5 @@ renderCategoryTabs();
 renderBreadToggle();
 renderMenu();
 renderCheckout();
+initFoodBubbleCarousel();
 window.setInterval(renderScheduleAndStatus, 30000);
