@@ -60,6 +60,15 @@ function formatHour(hour) {
   return `${String(normalized).padStart(2, '0')}:00`;
 }
 
+function formatDuration(minutes) {
+  const safe = Math.max(0, Math.round(minutes));
+  const hrs = Math.floor(safe / 60);
+  const mins = safe % 60;
+  if (hrs > 0 && mins > 0) return `${hrs} h ${mins} min`;
+  if (hrs > 0) return `${hrs} h`;
+  return `${mins} min`;
+}
+
 export function getBusinessStatus(date = new Date()) {
   const { dayIndex, hour, minute, clockText } = getSantiagoParts(date);
   const nowMinutes = hour * 60 + minute;
@@ -78,6 +87,7 @@ export function getBusinessStatus(date = new Date()) {
         activeDayIndex: prevDayIndex,
         currentDayIndex: dayIndex,
         clockText,
+        countdownText: `Cierra en ${formatDuration(spilloverMinutes - nowMinutes)}`,
         badgeText: 'ABIERTO AHORA',
         detailText: `Turno trasnoche de ${prevSchedule.dayName} · Cierra a las ${formatHour(prevSchedule.closeHour)}`,
       };
@@ -95,6 +105,7 @@ export function getBusinessStatus(date = new Date()) {
         activeDayIndex: dayIndex,
         currentDayIndex: dayIndex,
         clockText,
+        countdownText: `Cierra en ${formatDuration(closeMinutes - nowMinutes)}`,
         badgeText: 'ABIERTO AHORA',
         detailText: `Atendiendo hoy hasta las ${formatHour(todaySchedule.closeHour)}`,
       };
@@ -106,6 +117,7 @@ export function getBusinessStatus(date = new Date()) {
         activeDayIndex: dayIndex,
         currentDayIndex: dayIndex,
         clockText,
+        countdownText: `Abre hoy en ${formatDuration(openMinutes - nowMinutes)}`,
         badgeText: 'CERRADO AHORA',
         detailText: `Abre hoy a las ${formatHour(todaySchedule.openHour)}`,
       };
@@ -122,6 +134,7 @@ export function getBusinessStatus(date = new Date()) {
         activeDayIndex: dayIndex,
         currentDayIndex: dayIndex,
         clockText,
+        countdownText: '',
         badgeText: 'CERRADO AHORA',
         detailText: `Próxima apertura: ${whenLabel} a las ${formatHour(candidate.openHour)}`,
       };
@@ -133,6 +146,7 @@ export function getBusinessStatus(date = new Date()) {
     activeDayIndex: dayIndex,
     currentDayIndex: dayIndex,
     clockText,
+    countdownText: '',
     badgeText: 'CERRADO',
     detailText: 'Consulta disponibilidad por WhatsApp',
   };

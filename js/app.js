@@ -132,6 +132,7 @@ const els = {
   headerStatusPill: document.getElementById('header-status-pill'),
   heroStatusPill: document.getElementById('hero-status-pill'),
   heroStatusDetail: document.getElementById('hero-status-detail'),
+  heroCountdown: document.getElementById('hero-countdown'),
   talcaClock: document.getElementById('talca-clock'),
   scheduleStatusPill: document.getElementById('schedule-status-pill'),
   scheduleList: document.getElementById('schedule-list'),
@@ -139,11 +140,22 @@ const els = {
   heroModeSwitch: document.getElementById('hero-mode-switch'),
   heroModeNote: document.getElementById('hero-mode-note'),
   repeatLastOrderBtn: document.getElementById('repeat-last-order-btn'),
+  shareSiteBtn: document.getElementById('share-site-btn'),
   destacadosSection: document.getElementById('destacados'),
   siteHeader: document.querySelector('.site-header'),
   scrollProgress: document.getElementById('scroll-progress'),
   heroPhotoFrame: document.getElementById('hero-photo-frame'),
   backToTopBtn: document.getElementById('back-to-top'),
+  emberCanvas: document.getElementById('ember-canvas'),
+
+  photoLightbox: document.getElementById('photo-lightbox'),
+  closeLightboxBtn: document.getElementById('close-lightbox-btn'),
+  lightboxImg: document.getElementById('lightbox-img'),
+  lightboxTitle: document.getElementById('lightbox-title'),
+  lightboxPrice: document.getElementById('lightbox-price'),
+  lightboxDesc: document.getElementById('lightbox-desc'),
+  lightboxCustomizeBtn: document.getElementById('lightbox-customize-btn'),
+  lightboxAddBtn: document.getElementById('lightbox-add-btn'),
 
   menuSearch: document.getElementById('menu-search'),
   menuSearchClear: document.getElementById('menu-search-clear'),
@@ -250,7 +262,8 @@ const showToast = (message) => {
 const syncBackdrop = () => {
   const drawerOpen = Boolean(els.cartDrawer?.classList.contains('is-open'));
   const customizerOpen = Boolean(els.customizerModal?.classList.contains('is-open'));
-  const anyOpen = drawerOpen || customizerOpen;
+  const lightboxOpen = Boolean(els.photoLightbox?.classList.contains('is-open'));
+  const anyOpen = drawerOpen || customizerOpen || lightboxOpen;
   if (els.modalBackdrop) {
     els.modalBackdrop.classList.toggle('is-open', anyOpen);
     els.modalBackdrop.setAttribute('aria-hidden', String(!anyOpen));
@@ -280,6 +293,10 @@ const renderScheduleAndStatus = () => {
   applyStatusPill(els.scheduleStatusPill, status);
 
   if (els.heroStatusDetail) els.heroStatusDetail.textContent = status.detailText;
+  if (els.heroCountdown) {
+    els.heroCountdown.hidden = !status.countdownText;
+    els.heroCountdown.textContent = status.countdownText;
+  }
   if (els.talcaClock) els.talcaClock.textContent = `Talca ${status.clockText} hrs`;
 
   if (els.scheduleList) {
@@ -323,6 +340,10 @@ const renderCategoryTabs = () => {
   if (!els.categoryTabs) return;
   els.categoryTabs.innerHTML = MENU_CATEGORIES.map((cat) => {
     const active = state.activeCategory === cat.id;
+    const count =
+      cat.id === 'all'
+        ? MENU_ITEMS.length
+        : MENU_ITEMS.filter((item) => item.category === cat.id).length;
     return `
       <button
         type="button"
@@ -331,7 +352,8 @@ const renderCategoryTabs = () => {
         class="tab-btn ${active ? 'is-active' : ''}"
         data-category="${cat.id}"
       >
-        ${cat.label}
+        <span>${cat.label}</span>
+        <span class="tab-count tabular">${count}</span>
       </button>
     `;
   }).join('');
@@ -475,9 +497,15 @@ const renderMenu = () => {
 
       return `
         <article class="menu-card spotlight-card" style="--stagger: ${Math.min(index, 6)};">
-          <div class="menu-card-media">
+          <div class="menu-card-media" role="button" tabindex="0" data-preview-item="${escapeHtml(item.id)}" aria-label="Ver foto ampliada de ${escapeHtml(item.name)}">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" width="688" height="384" decoding="async" />
             ${badgeHtml}
+            <span class="media-zoom-hint" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+            </span>
           </div>
           <div class="menu-card-body">
             <div class="menu-card-top">
@@ -953,6 +981,11 @@ els.breadToggle?.addEventListener('click', (event) => {
 });
 
 const handleMenuOrBentoClick = (event) => {
+  const previewEl = event.target.closest('[data-preview-item]');
+  if (previewEl) {
+    openLightbox(previewEl.dataset.previewItem);
+    return;
+  }
   const custBtn = event.target.closest('[data-customize]');
   if (custBtn) {
     openCustomizer(custBtn.dataset.customize);
@@ -970,7 +1003,87 @@ const handleMenuOrBentoClick = (event) => {
 };
 
 els.menuGrid?.addEventListener('click', handleMenuOrBentoClick);
+els.menuGrid?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const previewEl = event.target.closest('[data-preview-item]');
+  if (!previewEl) return;
+  event.preventDefault();
+  openLightbox(previewEl.dataset.previewItem);
+});
 els.destacadosSection?.addEventListener('click', handleMenuOrBentoClick);
+
+// Lightbox de plato HD
+let activeLightboxItemId = null;
+
+const openLightbox = (itemId) => {
+  const item = MENU_ITEMS.find((m) => m.id === itemId);
+  if (!item || !els.photoLightbox) return;
+
+  lastFocusedEl = document.activeElement;
+  activeLightboxItemId = item.id;
+  if (els.lightboxImg) {
+    els.lightboxImg.src = item.image;
+    els.lightboxImg.alt = item.name;
+  }
+  if (els.lightboxTitle) els.lightboxTitle.textContent = item.name;
+  if (els.lightboxPrice) els.lightboxPrice.textContent = formatCLP(item.price);
+  if (els.lightboxDesc) els.lightboxDesc.textContent = item.description;
+  if (els.lightboxCustomizeBtn) els.lightboxCustomizeBtn.hidden = !item.supportsExtras;
+
+  els.photoLightbox.classList.add('is-open');
+  els.photoLightbox.setAttribute('aria-hidden', 'false');
+  syncBackdrop();
+  els.closeLightboxBtn?.focus();
+};
+
+const closeLightbox = () => {
+  if (!els.photoLightbox) return;
+  els.photoLightbox.classList.remove('is-open');
+  els.photoLightbox.setAttribute('aria-hidden', 'true');
+  syncBackdrop();
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+};
+
+els.closeLightboxBtn?.addEventListener('click', closeLightbox);
+els.lightboxAddBtn?.addEventListener('click', () => {
+  if (!activeLightboxItemId) return;
+  addLineToCart({ itemId: activeLightboxItemId, breadStyleId: state.defaultBreadStyle, qty: 1 });
+  closeLightbox();
+});
+els.lightboxCustomizeBtn?.addEventListener('click', () => {
+  const id = activeLightboxItemId;
+  if (!id) return;
+  els.photoLightbox?.classList.remove('is-open');
+  els.photoLightbox?.setAttribute('aria-hidden', 'true');
+  openCustomizer(id);
+});
+
+// Compartir sitio (Web Share API + fallback portapapeles)
+els.shareSiteBtn?.addEventListener('click', async () => {
+  const shareUrl = 'https://deathztalker.github.io/tiaely/';
+  const shareData = {
+    title: 'Completos Tía Eli · La Campiña, Talca',
+    text: 'Mira la carta y arma tu pedido con retiro o delivery en Completos Tía Eli (Talca).',
+    url: shareUrl,
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch {
+      // Cancelado por usuario o no disponible
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    showToast('Enlace del local copiado para compartir');
+  } catch {
+    showToast(shareUrl);
+  }
+});
 
 // Customizer modal events
 els.customizerBody?.addEventListener('click', (event) => {
@@ -1028,13 +1141,15 @@ els.mobileCartBar?.addEventListener('click', () => openDrawer(1));
 els.closeCartBtn?.addEventListener('click', closeDrawer);
 
 els.modalBackdrop?.addEventListener('click', () => {
-  if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
+  if (els.photoLightbox?.classList.contains('is-open')) closeLightbox();
+  else if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
   else closeDrawer();
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
+  if (els.photoLightbox?.classList.contains('is-open')) closeLightbox();
+  else if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
   else if (els.cartDrawer?.classList.contains('is-open')) closeDrawer();
 });
 
@@ -1459,6 +1574,91 @@ if (supportsFinePointer) {
       els.heroPhotoFrame.style.setProperty('--tilt-x', '0deg');
       els.heroPhotoFrame.style.setProperty('--tilt-y', '0deg');
     });
+  }
+
+  // Micro-atracción magnética sutil en CTAs principales (±4px)
+  document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+    btn.addEventListener(
+      'pointermove',
+      (event) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+        const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      },
+      { passive: true }
+    );
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+// Canvas sutil de brasas / bokeh nocturno (DPR-aware, respeta prefers-reduced-motion y document.hidden)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (els.emberCanvas && !prefersReducedMotion) {
+  const ctx = els.emberCanvas.getContext('2d');
+  if (ctx) {
+    const isDesktop = window.innerWidth >= 768;
+    const count = isDesktop ? 28 : 14;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+
+    const resizeCanvas = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      els.emberCanvas.width = Math.floor(width * dpr);
+      els.emberCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    const colors = ['rgba(245, 184, 46, ', 'rgba(224, 70, 50, ', 'rgba(250, 243, 232, '];
+    const particles = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.2 + Math.random() * 2.4,
+      vy: 0.16 + Math.random() * 0.34,
+      vx: (Math.random() - 0.5) * 0.18,
+      alpha: 0.12 + Math.random() * 0.26,
+      color: colors[idx % colors.length],
+    }));
+
+    const tickEmbers = () => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (p.y < -12) {
+          p.y = height + 12;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -12) p.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `${p.color}${p.alpha})`;
+        ctx.fill();
+      }
+      rafId = window.requestAnimationFrame(tickEmbers);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(tickEmbers);
+      }
+    });
+
+    rafId = window.requestAnimationFrame(tickEmbers);
   }
 }
 

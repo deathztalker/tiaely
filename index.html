@@ -89,6 +89,15 @@
   </script>
 </head>
 <body>
+  <div id="ambient-stage" class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--amber"></div>
+    <div class="ambient-orb ambient-orb--ember"></div>
+    <div class="ambient-orb ambient-orb--herb"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
+    <canvas id="ember-canvas" class="ember-canvas"></canvas>
+  </div>
+
   <a class="skip-link" href="#carta">Saltar a la carta</a>
 
   <!-- Navbar -->
@@ -165,6 +174,9 @@
   <main id="inicio">
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./assets/hero-completo.jpg" alt="" width="1376" height="768" decoding="async" />
+      </div>
       <div class="container hero-grid">
         <div>
           <div class="hero-badges">
@@ -193,7 +205,10 @@
               </span>
               <span id="hero-status-detail" class="live-status-detail">Consultando horario de Talca</span>
             </div>
-            <span id="talca-clock" class="talca-clock tabular">Talca --:--</span>
+            <div class="hero-time-meta">
+              <span id="hero-countdown" class="countdown-chip tabular" hidden></span>
+              <span id="talca-clock" class="talca-clock tabular">Talca --:--</span>
+            </div>
           </div>
 
           <div class="hero-fulfillment-box">
@@ -205,18 +220,25 @@
           </div>
 
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#carta">Armar Pedido Ahora</a>
+            <a class="btn btn-primary btn-magnetic" href="#carta">Armar Pedido Ahora</a>
             <button id="repeat-last-order-btn" class="btn btn-ghost" type="button" hidden>
               Repetir último pedido
             </button>
             <a
-              class="btn btn-whatsapp"
+              class="btn btn-whatsapp btn-magnetic"
               href="https://wa.me/56956309478?text=Hola%20T%C3%ADa%20Eli!%20Quisiera%20consultar%20por%20un%20pedido."
               target="_blank"
               rel="noopener noreferrer"
             >
               WhatsApp Directo
             </a>
+            <button id="share-site-btn" class="btn btn-secondary btn-sm" type="button" aria-label="Compartir enlace de Completos Tía Eli">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              Compartir
+            </button>
           </div>
 
           <div class="hero-metrics">
@@ -751,6 +773,36 @@
 
   <!-- Backdrop compartido -->
   <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
+
+  <!-- Lightbox de Plato HD -->
+  <section
+    id="photo-lightbox"
+    class="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    aria-hidden="true"
+  >
+    <div class="lightbox-media">
+      <button id="close-lightbox-btn" class="close-btn lightbox-close" type="button" aria-label="Cerrar vista ampliada">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="./assets/hero-completo.jpg" alt="" width="1376" height="768" />
+    </div>
+    <div class="lightbox-body">
+      <div class="lightbox-header">
+        <h2 id="lightbox-title">Plato</h2>
+        <span id="lightbox-price" class="lightbox-price tabular">$0</span>
+      </div>
+      <p id="lightbox-desc" class="section-desc"></p>
+      <div class="lightbox-actions">
+        <button id="lightbox-customize-btn" class="btn btn-secondary btn-sm" type="button">Personalizar</button>
+        <button id="lightbox-add-btn" class="btn btn-primary btn-sm" type="button">+ Agregar al pedido</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Modal Personalizador de Producto -->
   <section

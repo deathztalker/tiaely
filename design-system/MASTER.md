@@ -37,9 +37,13 @@ Fuente única de verdad basada en la metodología **UI/UX Pro Max** (perfil *Res
 
 ---
 
-## 4. Layout, Ergonomía Táctil y Movimiento
+## 4. Fondo Atmosférico, Layout, Ergonomía Táctil y Movimiento
 
-- **Flujo secuencial:** Hero *Photography-Forward* → **Bento Grid "Imperdibles de la Tía Eli"** → Carta Interactiva con buscador y personalizador → Historia de barrio → Respaldo real Google (`4,7 ★`, `18 opiniones`) → Horarios en vivo + Mapa.
+- **Escenario nocturno multicapa (`#ambient-stage`):**
+  - Orbes bokeh volumétricos cálidos (`--amber`, `--ember`, `--herb`) con deriva GPU (`orbFloatA/B/C`).
+  - Retícula editorial sutil (`.ambient-grid`) + textura orgánica *film-grain* (`.ambient-grain`) + partículas cálidas en `#ember-canvas` (pausadas automáticamente en pestañas ocultas o bajo `prefers-reduced-motion`).
+  - Superficies glassmórficas cálidas (`rgba(23, 18, 15, 0.84)`, `backdrop-filter: blur(12px)`) con borde superior especular.
+- **Flujo secuencial:** Hero *Photography-Forward* (con backdrop integrado y cuenta regresiva en vivo) → **Franja Marquee** → **Bento Grid "Imperdibles de la Tía Eli"** → Carta Interactiva con buscador, visor **Lightbox HD** (`#photo-lightbox`) y personalizador → Historia de barrio → Respaldo real Google (`4,7 ★`, `18 opiniones`) → Horarios en vivo + Mapa → Preguntas Frecuentes (`#preguntas`).
 - **Ergonomía táctil (`≥ 44×44px`):** Botones de acción, controles `+ / -`, cierre de modales, tabs de categorías y chips interactivos respetan objetivos táctiles cómodos sin desbordes horizontales (`320px` a `3840px` 4K).
 - **Movimiento sin saltos bruscos:**
   - `#cart-drawer`: deslizamiento suave `280ms cubic-bezier(0.22, 1, 0.36, 1)` mediante `.is-open`.
