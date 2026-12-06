@@ -48,6 +48,9 @@
   :root {
     --container-max: 1480px;
   }
+  .hero-photo-frame {
+    max-height: 540px;
+  }
 }
 
 @media (min-width: 2400px) {
@@ -825,7 +828,7 @@ textarea {
 
 .hero-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
   gap: 0.7rem;
 }
 
@@ -1169,7 +1172,7 @@ textarea {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
   gap: 1.2rem;
 }
 
@@ -1512,7 +1515,7 @@ textarea {
 
 .trust-highlights {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
   gap: 0.85rem;
 }
 
@@ -1625,8 +1628,12 @@ textarea {
 
 .location-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
+}
+
+.location-actions > :first-child {
+  grid-column: 1 / -1;
 }
 
 /* ==========================================================================
@@ -1776,6 +1783,7 @@ textarea {
   border-top: 1px solid var(--border-specular);
   border-radius: 22px 22px 0 0;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
@@ -1850,7 +1858,7 @@ textarea {
 }
 
 .modal-footer {
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -1870,7 +1878,7 @@ textarea {
 
 .option-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   gap: 0.5rem;
 }
 
@@ -1907,6 +1915,8 @@ textarea {
   top: 0;
   right: 0;
   bottom: 0;
+  height: 100vh;
+  height: 100dvh;
   width: min(100vw, 480px);
   background: var(--bg-surface);
   border-left: 1px solid var(--border-specular);
@@ -2309,7 +2319,7 @@ textarea {
 }
 
 .drawer-footer {
-  padding: 0.95rem 1.25rem 1.15rem;
+  padding: 0.95rem 1.25rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border-subtle);
   background: rgba(18, 14, 12, 0.95);
   display: flex;
@@ -2327,7 +2337,7 @@ textarea {
   position: fixed;
   left: 0.85rem;
   right: 0.85rem;
-  bottom: 0.85rem;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   min-height: 50px;
   display: flex;
@@ -2343,6 +2353,14 @@ textarea {
   box-shadow: var(--shadow-lg);
   border: 0;
   cursor: pointer;
+}
+
+.mobile-cart-left,
+.mobile-cart-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .mobile-cart-bar[hidden] {
@@ -2665,6 +2683,7 @@ textarea {
   transform: translate(-50%, -46%) scale(0.96);
   width: min(94vw, 760px);
   max-height: 92vh;
+  max-height: 92dvh;
   z-index: 140;
   background: rgba(23, 18, 15, 0.96);
   backdrop-filter: blur(18px);
@@ -2825,6 +2844,25 @@ textarea {
   .location-actions {
     grid-template-columns: 1fr;
   }
+  .location-actions > :first-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-live-status {
+    padding: 0.72rem 0.85rem;
+  }
+  .mode-btn {
+    padding: 0.42rem 0.55rem;
+    font-size: 0.78rem;
+  }
+  .bento-card {
+    min-height: 245px;
+  }
+  .bento-content {
+    padding: 1.1rem;
+  }
 }
 
 @media (max-width: 380px) {
@@ -2838,6 +2876,28 @@ textarea {
   }
   .brand-sub {
     display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 0.96rem;
+  }
+  .step-icon {
+    display: none;
+  }
+  .confirmation-actions {
+    grid-template-columns: 1fr;
+  }
+  .drawer-nav-row {
+    grid-template-columns: 1fr;
+  }
+  .drawer-nav-row .btn {
+    padding: 0.68rem 1rem;
   }
 }
 
@@ -2981,7 +3041,7 @@ textarea {
 
 .how-it-works {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 0.75rem;
   margin-bottom: 1.55rem;
 }

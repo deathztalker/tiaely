@@ -8,7 +8,7 @@ Fuente única de verdad basada en la metodología **UI/UX Pro Max** (perfil *Res
 
 - **Estilo principal:** *Warm Minimalism + Photography-Forward* ("Noche Talquina").
 - **Eslogan oficial:** *«Donde la noche talquina se arregla con un completo.»*
-- **Iconografía y Favicon:** Emblema propio en `assets/favicon.svg` + set PNG (`favicon-32x32.png`, `apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`) e iconografía UI vectorial estilo Lucide en todos los controles.
+- **Iconografía y Favicon:** Emblema nocturno propio en `assets/favicon.svg` + set PNG supersampleado 4× (`favicon-32x32.png`, `apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`) e iconografía UI vectorial estilo Lucide en todos los controles.
 - **Objetivo de conversión:** Despertar apetito inmediato mediante fotografía gastronómica protagonista, jerarquía clara entre **Retiro en el local ($0)** y **Despacho a domicilio**, y un flujo sin fricción hacia WhatsApp.
 - **Tono:** Cercano, nocturno, cálido y auténticamente chileno/talquino.
 
@@ -45,7 +45,7 @@ Fuente única de verdad basada en la metodología **UI/UX Pro Max** (perfil *Res
   - Orbes bokeh volumétricos cálidos (`--amber`, `--ember`, `--herb`) con deriva GPU (`orbFloatA/B/C`).
   - Retícula editorial sutil (`.ambient-grid`) + textura orgánica *film-grain* (`.ambient-grain`) + partículas cálidas en `#ember-canvas` (pausadas automáticamente en pestañas ocultas o bajo `prefers-reduced-motion`).
   - Superficies glassmórficas cálidas (`rgba(23, 18, 15, 0.84)`, `backdrop-filter: blur(12px)`) con borde superior especular.
-- **Flujo secuencial:** Hero *Photography-Forward* (con backdrop integrado y cuenta regresiva en vivo) → **Franja Marquee** → **Bento Grid "Imperdibles de la Tía Eli"** → Carta Interactiva con buscador, visor **Lightbox HD** (`#photo-lightbox`) y personalizador → Historia de barrio → Respaldo real Google (`4,7 ★`, `18 opiniones`) → Horarios en vivo + Mapa → Preguntas Frecuentes (`#preguntas`).
+- **Flujo secuencial:** Hero *Photography-Forward* (con backdrop integrado y cuenta regresiva en vivo) → **Franja Marquee** → **Bento Grid "Los clásicos de la Tía Eli"** → Carta Interactiva con buscador, visor **Lightbox HD** (`#photo-lightbox`) y personalizador → Historia de barrio → Respaldo real Google (`4,7 ★`, `18 opiniones`) → Horarios en vivo + Mapa → Preguntas Frecuentes (`#preguntas`).
 - **Ergonomía táctil (`≥ 44×44px`):** Botones de acción, controles `+ / -`, cierre de modales, tabs de categorías y chips interactivos respetan objetivos táctiles cómodos sin desbordes horizontales (`320px` a `3840px` 4K).
 - **Movimiento sin saltos bruscos:**
   - `#cart-drawer`: deslizamiento suave `280ms cubic-bezier(0.22, 1, 0.36, 1)` mediante `.is-open`.
