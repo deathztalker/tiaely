@@ -108,6 +108,7 @@
         <a href="#historia">Nuestro Sello</a>
         <a href="#respaldo">Opiniones</a>
         <a href="#ubicacion">Horarios y Mapa</a>
+        <a href="#preguntas">Dudas</a>
       </nav>
 
       <div class="header-actions">
@@ -120,6 +121,7 @@
           id="open-cart-btn"
           class="cart-trigger"
           type="button"
+          aria-label="Abrir mi pedido"
           aria-haspopup="dialog"
           aria-controls="cart-drawer"
           aria-expanded="false"
@@ -128,7 +130,7 @@
             <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
           </svg>
-          <span>Mi Pedido</span>
+          <span class="cart-trigger-label">Mi Pedido</span>
           <span id="header-cart-count" class="cart-badge tabular">0</span>
         </button>
 
@@ -147,12 +149,15 @@
       </div>
     </div>
 
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" aria-hidden="true">
       <a href="#destacados">Imperdibles</a>
       <a href="#carta">La Carta</a>
       <a href="#historia">Nuestro Sello</a>
       <a href="#respaldo">4,7 en Google</a>
       <a href="#ubicacion">Horarios y Mapa</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
       <a href="tel:+56956309478">Llamar: +56 9 5630 9478</a>
     </nav>
   </header>
@@ -231,7 +236,8 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-photo-frame">
+          <div class="hero-visual-glow" aria-hidden="true"></div>
+          <div id="hero-photo-frame" class="hero-photo-frame">
             <img
               src="./assets/hero-completo.jpg"
               alt="Completo italiano estilo talquino recién preparado con palta, tomate y mayonesa casera"
@@ -252,6 +258,28 @@
       </div>
     </section>
 
+    <!-- Franja Marquee Editorial -->
+    <div class="marquee-band" aria-label="Sellos de Completos Tía Eli">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Pan al vapor estilo Talca</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Palta fresca al día</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Mayo casera de la casa</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Vie &amp; Sáb hasta las 04:00 AM</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Calle Nueve Oriente, La Campiña</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>4,7 ★ en Google Maps</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><span class="marquee-dot"></span>Pan al vapor estilo Talca</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Palta fresca al día</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Mayo casera de la casa</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Vie &amp; Sáb hasta las 04:00 AM</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Calle Nueve Oriente, La Campiña</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>4,7 ★ en Google Maps</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Bento Grid: Imperdibles de la Tía Eli -->
     <section id="destacados" class="section">
       <div class="container">
@@ -264,7 +292,7 @@
         </div>
 
         <div class="bento-grid reveal">
-          <article class="bento-card bento-card--featured">
+          <article class="bento-card bento-card--featured spotlight-card">
             <img
               src="./assets/hero-completo.jpg"
               alt="Completo Italiano estilo talquino con abundante palta, tomate y mayo casera"
@@ -290,7 +318,7 @@
             </div>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card">
             <img
               src="./assets/menu-churrasco.jpg"
               alt="Churrasco Italiano chileno a la plancha"
@@ -311,7 +339,7 @@
             </div>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card">
             <img
               src="./assets/menu-promos.jpg"
               alt="Combo Dúo Trasnoche con completos, salchipapas y bebida familiar"
@@ -427,7 +455,7 @@
           </p>
 
           <div class="pillars-grid">
-            <article class="pillar-card">
+            <article class="pillar-card spotlight-card">
               <div class="pillar-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2v4M8 4v2M16 4v2"/><rect x="3" y="9" width="18" height="10" rx="5"/><path d="M3 14h18"/>
@@ -439,7 +467,7 @@
               </div>
             </article>
 
-            <article class="pillar-card">
+            <article class="pillar-card spotlight-card">
               <div class="pillar-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
@@ -451,7 +479,7 @@
               </div>
             </article>
 
-            <article class="pillar-card">
+            <article class="pillar-card spotlight-card">
               <div class="pillar-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -463,7 +491,7 @@
               </div>
             </article>
 
-            <article class="pillar-card">
+            <article class="pillar-card spotlight-card">
               <div class="pillar-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
@@ -482,7 +510,7 @@
     <!-- Respaldo Google Maps -->
     <section id="respaldo" class="section section-surface">
       <div class="container">
-        <div class="trust-card reveal">
+        <div class="trust-card spotlight-card reveal">
           <div>
             <span class="eyebrow">Respaldo real en Google Maps</span>
             <div class="rating-hero">
@@ -608,6 +636,81 @@
         </div>
       </div>
     </section>
+
+    <!-- Preguntas Frecuentes -->
+    <section id="preguntas" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Resolvemos tus dudas al tiro</span>
+          <h2 class="section-title">Preguntas <span class="editorial-italic">Frecuentes</span></h2>
+          <p class="section-desc">
+            Todo lo que necesitas saber sobre horarios de trasnoche, retiros, delivery y medios de pago.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Cuál es la diferencia entre pan al vapor estilo Talca y pan tostado?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              El pan al vapor (baño maría) es la tradición talquina: queda muy suave, tibio y absorbe mejor las salsas sin romperse. Si prefieres un borde más crujiente, puedes cambiar a pan tostado en plancha en la carta o por cada producto.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Hasta qué hora atienden los fines de semana?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Miércoles, jueves y domingo atendemos de 19:00 a 00:00 hrs. Viernes y sábado extendemos el turno trasnoche desde las 19:00 hasta las 04:00 AM de la madrugada siguiente (lunes y martes cerrado).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo funciona el retiro en local y el delivery en Talca?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              El retiro en Calle Nueve Oriente, La Campiña no tiene costo adicional y puedes elegir pasar lo antes posible o programar tu hora. Para delivery, seleccionas tu sector (desde $1.000 en La Campiña, o gratis sobre $12.000) e incluso puedes adjuntar tu ubicación GPS exacta.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué medios de pago aceptan y cómo calculan el vuelto?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Puedes pagar en efectivo, transferencia bancaria o consultar disponibilidad de tarjeta presencial. Si eliges efectivo e indicas con qué billete pagas ($5.000, $10.000, $20.000 o monto exacto), el ticket ya incluye el vuelto exacto para agilizar la entrega.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿El pedido se confirma automáticamente al enviarlo por WhatsApp?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              La página arma tu orden con código único (#TE-XXXX), precios referenciales y detalle completo. Al enviarla por WhatsApp (+56 9 5630 9478), la Tía Eli te confirma disponibilidad del día y tiempo estimado para comenzar a prepararlo.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -637,6 +740,13 @@
   <button id="mobile-cart-bar" class="mobile-cart-bar" type="button" hidden>
     <span id="mobile-cart-summary">0 productos en tu pedido</span>
     <span id="mobile-cart-total" class="tabular">$0 · Continuar</span>
+  </button>
+
+  <!-- Botón Volver Arriba -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
   </button>
 
   <!-- Backdrop compartido -->

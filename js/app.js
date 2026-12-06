@@ -141,6 +141,9 @@ const els = {
   repeatLastOrderBtn: document.getElementById('repeat-last-order-btn'),
   destacadosSection: document.getElementById('destacados'),
   siteHeader: document.querySelector('.site-header'),
+  scrollProgress: document.getElementById('scroll-progress'),
+  heroPhotoFrame: document.getElementById('hero-photo-frame'),
+  backToTopBtn: document.getElementById('back-to-top'),
 
   menuSearch: document.getElementById('menu-search'),
   menuSearchClear: document.getElementById('menu-search-clear'),
@@ -383,6 +386,16 @@ const addLineToCart = ({ itemId, breadStyleId, extrasIds = [], removedTags = [],
   renderMenu();
   renderCheckout();
   bumpCartBadge();
+
+  const cardToFlash =
+    document.querySelector(`#menu-grid [data-quick-inc="${CSS.escape(itemId)}"]`)?.closest('.menu-card') ||
+    document.querySelector(`#destacados [data-quick-inc="${CSS.escape(itemId)}"]`)?.closest('.bento-card');
+  if (cardToFlash) {
+    cardToFlash.classList.remove('is-just-added');
+    void cardToFlash.offsetWidth;
+    cardToFlash.classList.add('is-just-added');
+  }
+
   showToast(`${item.name} agregado al pedido`);
 };
 
@@ -439,7 +452,7 @@ const renderMenu = () => {
     BREAD_STYLES.find((b) => b.id === state.defaultBreadStyle) || BREAD_STYLES[0];
 
   els.menuGrid.innerHTML = filtered
-    .map((item) => {
+    .map((item, index) => {
       const totalQty = getItemQtyInCart(item.id);
       const badgeHtml = item.badge ? `<span class="menu-badge">${escapeHtml(item.badge)}</span>` : '';
       const breadPill = item.supportsBreadStyle
@@ -461,7 +474,7 @@ const renderMenu = () => {
           : `<button class="add-btn" type="button" data-quick-inc="${escapeHtml(item.id)}">+ Agregar</button>`;
 
       return `
-        <article class="menu-card">
+        <article class="menu-card spotlight-card" style="--stagger: ${Math.min(index, 6)};">
           <div class="menu-card-media">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" width="688" height="384" decoding="async" />
             ${badgeHtml}
@@ -1337,31 +1350,120 @@ els.newOrderBtn?.addEventListener('click', () => {
   renderCheckout();
 });
 
-// Mobile menu
+// Mobile menu (animated .is-open)
+const closeMobileNav = () => {
+  if (!els.mobileNav) return;
+  els.mobileNav.classList.remove('is-open');
+  els.mobileNav.setAttribute('aria-hidden', 'true');
+  els.menuToggleBtn?.setAttribute('aria-expanded', 'false');
+};
+
 els.menuToggleBtn?.addEventListener('click', () => {
   if (!els.mobileNav) return;
-  const isHidden = els.mobileNav.hidden;
-  els.mobileNav.hidden = !isHidden;
-  els.menuToggleBtn.setAttribute('aria-expanded', String(isHidden));
+  const willOpen = !els.mobileNav.classList.contains('is-open');
+  els.mobileNav.classList.toggle('is-open', willOpen);
+  els.mobileNav.setAttribute('aria-hidden', String(!willOpen));
+  els.menuToggleBtn.setAttribute('aria-expanded', String(willOpen));
 });
 
 els.mobileNav?.addEventListener('click', (event) => {
   if (event.target.tagName === 'A') {
-    els.mobileNav.hidden = true;
-    els.menuToggleBtn?.setAttribute('aria-expanded', 'false');
+    closeMobileNav();
   }
 });
 
-// Reveal on scroll + Scroll-Spy + Header shadow
-const updateHeaderScroll = () => {
-  if (!els.siteHeader) return;
-  els.siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && els.mobileNav?.classList.contains('is-open')) {
+    closeMobileNav();
+  }
+});
+
+// Reveal on scroll + Scroll-Spy + Header shadow + Scroll progress + Back to top
+let scrollRafPending = false;
+const updateScrollEffects = () => {
+  scrollRafPending = false;
+  const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+  if (els.siteHeader) {
+    els.siteHeader.classList.toggle('is-scrolled', scrollY > 12);
+    els.siteHeader.style.setProperty('--scroll-progress', progress.toFixed(4));
+  }
+  if (els.backToTopBtn) {
+    els.backToTopBtn.classList.toggle('is-visible', scrollY > 520);
+  }
 };
-window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-updateHeaderScroll();
+
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollRafPending) {
+      scrollRafPending = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    }
+  },
+  { passive: true }
+);
+updateScrollEffects();
+
+els.backToTopBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Desktop Pointer Effects: Specular Spotlight + Hero 3D Micro-Tilt
+const supportsFinePointer =
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (supportsFinePointer) {
+  let activeSpotCard = null;
+  let spotRaf = null;
+  let spotX = 0;
+  let spotY = 0;
+
+  document.addEventListener(
+    'pointermove',
+    (event) => {
+      const card = event.target.closest?.('.spotlight-card');
+      if (!card) return;
+      activeSpotCard = card;
+      spotX = event.clientX;
+      spotY = event.clientY;
+      if (!spotRaf) {
+        spotRaf = window.requestAnimationFrame(() => {
+          spotRaf = null;
+          if (!activeSpotCard) return;
+          const rect = activeSpotCard.getBoundingClientRect();
+          activeSpotCard.style.setProperty('--mx', `${spotX - rect.left}px`);
+          activeSpotCard.style.setProperty('--my', `${spotY - rect.top}px`);
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  if (els.heroPhotoFrame) {
+    els.heroPhotoFrame.addEventListener(
+      'pointermove',
+      (event) => {
+        const rect = els.heroPhotoFrame.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        els.heroPhotoFrame.style.setProperty('--tilt-y', `${(nx * 4.5).toFixed(2)}deg`);
+        els.heroPhotoFrame.style.setProperty('--tilt-x', `${(-ny * 4.5).toFixed(2)}deg`);
+      },
+      { passive: true }
+    );
+    els.heroPhotoFrame.addEventListener('pointerleave', () => {
+      els.heroPhotoFrame.style.setProperty('--tilt-x', '0deg');
+      els.heroPhotoFrame.style.setProperty('--tilt-y', '0deg');
+    });
+  }
+}
 
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-const trackedSections = ['destacados', 'carta', 'historia', 'respaldo', 'ubicacion']
+const trackedSections = ['destacados', 'carta', 'historia', 'respaldo', 'ubicacion', 'preguntas']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
