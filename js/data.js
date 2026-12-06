@@ -7,6 +7,7 @@
 export const BUSINESS = {
   name: 'Completos Tía Eli',
   shortName: 'Tía Eli',
+  slogan: 'Donde la noche talquina se arregla con un completo.',
   tagline: 'Sabor de barrio y trasnoche en La Campiña',
   locationShort: 'Calle Nueve Oriente, La Campiña, Talca',
   addressFull: 'Calle Nueve Oriente, Sector La Campiña, Talca, Región del Maule, Chile',

@@ -1,15 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Completos Tía Eli">
-  <rect width="64" height="64" rx="16" fill="#120E0C"/>
-  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#F5B82E" stroke-opacity="0.35" stroke-width="2"/>
-  <!-- Pan -->
-  <rect x="8" y="21" width="48" height="24" rx="12" fill="#D99B4E"/>
-  <rect x="10" y="23" width="44" height="10" rx="5" fill="#EBB46B"/>
-  <!-- Vienesa -->
-  <rect x="6" y="27" width="52" height="10" rx="5" fill="#B9412C"/>
-  <!-- Tomate -->
-  <path d="M12 28c4-3 8 2 12-1s8 2 12-1 8 2 16 0v4c-6 2-10-1-16 1s-8-2-12 1-8-2-12 0z" fill="#E03C28"/>
-  <!-- Palta -->
-  <path d="M11 25c5-4 10 1 15-2s9 2 14-1 9 2 13-1v5c-5 2-9-1-13 1s-9-2-14 1-10-2-15 0z" fill="#6BA347"/>
-  <!-- Mayo -->
-  <path d="M14 23c3 3 6-3 9 0s6-3 9 0 6-3 9 0 6-3 9 0" fill="none" stroke="#FAF3E8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Completos Tía Eli">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221914"/>
+      <stop offset="100%" stop-color="#0E0B09"/>
+    </linearGradient>
+    <radialGradient id="warmHalo" cx="50%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#F5B82E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F5B82E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bunGrad" x1="0" y1="48" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3BD6F"/>
+      <stop offset="55%" stop-color="#D99442"/>
+      <stop offset="100%" stop-color="#AD6A24"/>
+    </linearGradient>
+    <linearGradient id="sausageGrad" x1="0" y1="56" x2="0" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8553A"/>
+      <stop offset="100%" stop-color="#9A2D1D"/>
+    </linearGradient>
+    <linearGradient id="avocadoGrad" x1="0" y1="42" x2="0" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8FD15E"/>
+      <stop offset="100%" stop-color="#538D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base badge -->
+  <rect width="128" height="128" rx="30" fill="url(#bgGrad)"/>
+  <circle cx="64" cy="68" r="52" fill="url(#warmHalo)"/>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#F5B82E" stroke-opacity="0.48" stroke-width="2.5"/>
+  <rect x="9" y="9" width="110" height="110" rx="22" fill="none" stroke="#FAF3E8" stroke-opacity="0.09" stroke-width="1.2"/>
+
+  <!-- Tres volutas sutiles de vapor caliente -->
+  <g fill="none" stroke="#F5B82E" stroke-width="3.2" stroke-linecap="round" opacity="0.82">
+    <path d="M44 37c-3-5 3-9 0-14"/>
+    <path d="M64 33c-3-6 3-10 0-16"/>
+    <path d="M84 37c-3-5 3-9 0-14"/>
+  </g>
+
+  <!-- Sombra bajo el completo -->
+  <ellipse cx="64" cy="96" rx="44" ry="8" fill="#000" opacity="0.45"/>
+
+  <!-- Pan talquino base -->
+  <rect x="18" y="54" width="92" height="40" rx="20" fill="url(#bunGrad)"/>
+  <rect x="24" y="58" width="80" height="10" rx="5" fill="#FBE0A8" opacity="0.32"/>
+
+  <!-- Vienesa asomando en puntas -->
+  <rect x="11" y="61" width="106" height="17" rx="8.5" fill="url(#sausageGrad)"/>
+  <path d="M22 65h84" stroke="#F4947A" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Tomate picado fresco -->
+  <path d="M24 62c7-5 14 3 21-1s13 4 20-1 14 4 21-1 12 2 18 0v8c-7 3-12-2-18 1s-14-3-21 1-13-3-20 1-14-3-21 0z" fill="#E04632"/>
+
+  <!-- Palta molida generosa -->
+  <path d="M22 57c8-8 16 2 24-4s16 3 24-3 15 4 23-2c6-3 11 1 13 4v10c-7 4-13-2-19 2s-14-4-21 1-15-4-22 1-14-4-22 0z" fill="url(#avocadoGrad)"/>
+
+  <!-- Zigzag de mayo casera brillante -->
+  <path d="M29 53c5 6 9-6 14 1s9-6 14 1 9-6 14 1 9-6 14 1 9-6 14 0" fill="none" stroke="#16100D" stroke-opacity="0.22" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 2)"/>
+  <path d="M29 53c5 6 9-6 14 1s9-6 14 1 9-6 14 1 9-6 14 1 9-6 14 0" fill="none" stroke="#FAF3E8" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

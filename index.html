@@ -6,9 +6,9 @@
   <title>Completos Tía Eli · La Campiña, Talca | Retiro y Delivery</title>
   <meta
     name="description"
-    content="Completos Tía Eli en Calle Nueve Oriente, La Campiña, Talca. Completos talquinos, churrascos, papas y promos para retirar o pedir a domicilio por WhatsApp. 4,7 ★ en Google."
+    content="Completos Tía Eli en Calle Nueve Oriente, La Campiña, Talca. Donde la noche talquina se arregla con un completo: retiro en el local o despacho por WhatsApp."
   />
-  <meta name="theme-color" content="#120E0C" />
+  <meta name="theme-color" content="#0E0B09" />
 
   <!-- Canonical & PWA Manifest -->
   <link rel="canonical" href="https://deathztalker.github.io/tiaely/" />
@@ -21,7 +21,7 @@
   <meta property="og:title" content="Completos Tía Eli · La Campiña, Talca" />
   <meta
     property="og:description"
-    content="Completos talquinos, churrascos, papas y promos en La Campiña, Talca. Pide para retirar en 9 Oriente o a domicilio por WhatsApp."
+    content="Donde la noche talquina se arregla con un completo. Pide para retirar en 9 Oriente o a domicilio por WhatsApp."
   />
   <meta property="og:image" content="https://deathztalker.github.io/tiaely/assets/hero-completo.jpg" />
   <meta property="og:image:width" content="1376" />
@@ -36,6 +36,8 @@
   <meta name="twitter:image" content="https://deathztalker.github.io/tiaely/assets/hero-completo.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -193,6 +195,8 @@
             Los completos de <span class="editorial-italic">La Campiña</span>, calentitos y como corresponde.
           </h1>
 
+          <p class="hero-slogan">«Donde la noche talquina se arregla con un completo.»</p>
+
           <p class="hero-lead">
             En <strong>Calle Nueve Oriente, Talca</strong> te atendemos con completos talquinos en pan a baño maría o tostado, churrascos a la plancha, papas recién hechas y precios de barrio entre <strong>$1.000 y $5.000</strong>.
           </p>
@@ -213,15 +217,34 @@
 
           <div class="hero-fulfillment-box">
             <div id="hero-mode-switch" class="fulfillment-switch" role="group" aria-label="Elegir modalidad de entrega">
-              <button type="button" class="mode-btn is-active" data-mode="retiro">Retiro en el local ($0)</button>
-              <button type="button" class="mode-btn" data-mode="delivery">Despacho a domicilio</button>
+              <button type="button" class="mode-btn is-active" data-mode="retiro">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>
+                </svg>
+                Retiro en el local ($0)
+              </button>
+              <button type="button" class="mode-btn" data-mode="delivery">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                Despacho a domicilio
+              </button>
             </div>
             <span id="hero-mode-note" class="fulfillment-note">Pasas directo por 9 Oriente (listo en 15–20 min)</span>
           </div>
 
           <div class="hero-ctas">
-            <a class="btn btn-primary btn-magnetic" href="#carta">Ver la carta y pedir</a>
+            <a class="btn btn-primary btn-magnetic" href="#carta">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              Ver la carta y pedir
+            </a>
             <button id="repeat-last-order-btn" class="btn btn-ghost" type="button" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
               Repetir último pedido
             </button>
             <a
@@ -230,6 +253,9 @@
               target="_blank"
               rel="noopener noreferrer"
             >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2a10 10 0 0 0-8.61 15.08L2 22l5.06-1.33A10 10 0 1 0 12.04 2Zm5.82 14.12c-.25.7-1.44 1.34-1.99 1.41-.51.07-1.16.1-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.73-.17 1.43Z"/>
+              </svg>
               Escribir por WhatsApp
             </a>
             <button id="share-site-btn" class="btn btn-secondary btn-sm" type="button" aria-label="Compartir enlace de Completos Tía Eli">
@@ -538,7 +564,17 @@
             <div class="rating-hero">
               <span class="rating-score tabular">4,7</span>
               <div>
-                <div class="rating-stars" aria-label="4,7 de 5 estrellas">★★★★★</div>
+                <div class="rating-stars-svg" aria-label="4,7 de 5 estrellas">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs><clipPath id="star70"><rect x="0" y="0" width="16.8" height="24"/></clipPath></defs>
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(250, 243, 232, 0.2)"/>
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" clip-path="url(#star70)"/>
+                  </svg>
+                </div>
                 <div class="rating-meta">Basado en <strong>18 opiniones verificadas</strong> en Google</div>
               </div>
             </div>
@@ -632,6 +668,9 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
                 Abrir en Google Maps
               </a>
               <a
@@ -640,9 +679,15 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
                 Ir con Waze
               </a>
               <a class="btn btn-secondary btn-sm" href="tel:+56956309478">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
                 Llamar +56 9 5630 9478
               </a>
               <a
@@ -651,9 +696,15 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2a10 10 0 0 0-8.61 15.08L2 22l5.06-1.33A10 10 0 1 0 12.04 2Zm5.82 14.12c-.25.7-1.44 1.34-1.99 1.41-.51.07-1.16.1-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.73-.17 1.43Z"/>
+                </svg>
                 WhatsApp Directo
               </a>
               <button id="copy-address-btn" class="btn btn-ghost btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
                 Copiar dirección
               </button>
             </div>
@@ -741,9 +792,13 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <strong class="footer-brand">Completos Tía Eli</strong>
-        <span> · Calle Nueve Oriente, La Campiña, Talca · Maule, Chile</span>
+      <div class="footer-identity">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="40" height="40" />
+        <div>
+          <strong class="footer-brand">Completos Tía Eli</strong>
+          <span> · Calle Nueve Oriente, La Campiña, Talca</span>
+          <span class="footer-slogan">«Donde la noche talquina se arregla con un completo.»</span>
+        </div>
       </div>
 
       <div class="footer-links">
@@ -907,11 +962,22 @@
         <div class="option-section-title">¿Retiras en el local o te lo llevamos?</div>
         <div class="fulfillment-cards">
           <button type="button" class="choice-card is-active" data-fulfillment="retiro">
-            <strong>Retiro en el local</strong>
+            <span class="choice-card-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>
+              </svg>
+              <strong>Retiro en el local</strong>
+            </span>
             <span>Gratis ($0) · Calle Nueve Oriente</span>
           </button>
           <button type="button" class="choice-card" data-fulfillment="delivery">
-            <strong>Despacho a domicilio</strong>
+            <span class="choice-card-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <strong>Despacho a domicilio</strong>
+            </span>
             <span>En La Campiña y alrededores</span>
           </button>
         </div>

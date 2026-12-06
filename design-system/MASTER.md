@@ -7,7 +7,9 @@ Fuente única de verdad basada en la metodología **UI/UX Pro Max** (perfil *Res
 ## 1. Dirección Visual y Estilo
 
 - **Estilo principal:** *Warm Minimalism + Photography-Forward* ("Noche Talquina").
-- **Objetivo de conversión:** Despertar apetito inmediato mediante fotografía gastronómica protagonista, jerarquía clara entre **Retiro en local ($0)** y **Delivery**, y un flujo automatizado sin fricción hacia WhatsApp.
+- **Eslogan oficial:** *«Donde la noche talquina se arregla con un completo.»*
+- **Iconografía y Favicon:** Emblema propio en `assets/favicon.svg` + set PNG (`favicon-32x32.png`, `apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`) e iconografía UI vectorial estilo Lucide en todos los controles.
+- **Objetivo de conversión:** Despertar apetito inmediato mediante fotografía gastronómica protagonista, jerarquía clara entre **Retiro en el local ($0)** y **Despacho a domicilio**, y un flujo sin fricción hacia WhatsApp.
 - **Tono:** Cercano, nocturno, cálido y auténticamente chileno/talquino.
 
 ---

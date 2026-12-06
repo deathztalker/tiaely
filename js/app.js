@@ -367,6 +367,10 @@ const renderBreadToggle = () => {
   if (!els.breadToggle) return;
   const current = BREAD_STYLES.find((b) => b.id === state.defaultBreadStyle) || BREAD_STYLES[0];
   if (els.breadDesc) els.breadDesc.textContent = current.description;
+  const icons = {
+    vapor: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M8 4v2M16 4v2"/><rect x="3" y="9" width="18" height="10" rx="5"/></svg>`,
+    tostado: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+  };
   els.breadToggle.innerHTML = BREAD_STYLES.map((style) => {
     const active = style.id === state.defaultBreadStyle;
     return `
@@ -376,7 +380,8 @@ const renderBreadToggle = () => {
         data-bread="${style.id}"
         aria-pressed="${active}"
       >
-        ${style.shortLabel}
+        ${icons[style.id] || ''}
+        <span>${style.shortLabel}</span>
       </button>
     `;
   }).join('');
@@ -484,8 +489,9 @@ const renderMenu = () => {
       const breadPill = item.supportsBreadStyle
         ? `<span class="bread-pill-inline">${escapeHtml(activeBread.shortLabel)}</span>`
         : '';
+      const slidersSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`;
       const customizeBtn = item.supportsExtras
-        ? `<button class="customize-btn" type="button" data-customize="${escapeHtml(item.id)}">A tu pinta</button>`
+        ? `<button class="customize-btn" type="button" data-customize="${escapeHtml(item.id)}">${slidersSvg}<span>A tu pinta</span></button>`
         : '';
 
       const qtyOrAdd =
@@ -676,13 +682,21 @@ const populateStaticSelects = () => {
 const renderPaymentCards = () => {
   if (!els.paymentCards) return;
   const checkSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const payIcons = {
+    efectivo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+    transferencia: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+    tarjeta: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+  };
   els.paymentCards.innerHTML = PAYMENT_METHODS.map((pm) => {
     const active = pm.id === state.paymentMethod;
     return `
       <button type="button" class="payment-card ${active ? 'is-active' : ''}" data-payment="${pm.id}">
-        <div>
-          <strong style="display: block; font-size: 0.92rem;">${pm.label}</strong>
-          <span style="font-size: 0.78rem; color: var(--text-secondary);">${pm.hint}</span>
+        <div class="payment-card-left">
+          <span class="payment-icon">${payIcons[pm.id] || ''}</span>
+          <div>
+            <strong style="display: block; font-size: 0.92rem;">${pm.label}</strong>
+            <span style="font-size: 0.78rem; color: var(--text-secondary);">${pm.hint}</span>
+          </div>
         </div>
         <span style="color: var(--accent-mustard);">${active ? checkSvg : ''}</span>
       </button>
