@@ -722,6 +722,7 @@ const renderCheckout = () => {
 
   if (els.mobileCartBar) {
     els.mobileCartBar.hidden = totals.itemCount === 0;
+    document.body.classList.toggle('has-mobile-cart-bar', totals.itemCount > 0);
     if (els.mobileCartSummary) {
       els.mobileCartSummary.textContent =
         totals.itemCount === 1 ? '1 producto en tu pedido' : `${totals.itemCount} productos en tu pedido`;
