@@ -1,2 +1,36 @@
-# tiaely
+# Completos Tía Eli — La Campiña, Talca
 
+Landing page HD/4K responsiva con sistema automatizado de pedidos (**Retiro en local** y **Delivery**) para **Completos Tía Eli**, ubicado en **Calle Nueve Oriente, sector La Campiña, Talca, Región del Maule**.
+
+## Funcionalidades principales
+
+- **Estado y reloj de Talca en tiempo real (`America/Santiago`):** Indica automáticamente si el local está **Abierto** o **Cerrado**, contemplando los turnos trasnoche de viernes y sábado hasta las **04:00 AM**.
+- **Carta interactiva con buscador y personalizador:**
+  - Filtro instantáneo por texto y categorías (*Promos Bajón*, *Completos y As*, *Churrascos y Burgers*, *Papas y Bajón*, *Bebidas*).
+  - Selector de pan estilo talquino (*Pan al vapor* / *Pan tostado*).
+  - Modal personalizador por producto para sumar extras (*Extra palta*, *Extra queso fundido*, *Extra tocino*, *Pote mayo casera*) o marcar quites (*Sin tomate*, *Sin mayo*, etc.).
+- **Checkout automatizado de 3 pasos (Retiro o Delivery):**
+  - **Retiro en local ($0):** Elección de tiempo estimado de retiro.
+  - **Delivery Talca:** Selector de zonas con tarifa automática, barra de progreso para envío gratis en La Campiña sobre `$12.000`, ingreso de dirección/referencia y botón para adjuntar **ubicación GPS**.
+  - **Pago y ticket `#TE-XXXX`:** Cálculo automático de vuelto para pagos en efectivo, validación de campos, historial de últimos pedidos en el dispositivo (*Repetir pedido*), copia al portapapeles, impresión/PDF y envío directo por **WhatsApp**.
+
+---
+
+## Cómo editar precios, zonas de delivery, horarios o contacto
+
+Toda la configuración del negocio está centralizada en [`js/data.js`](js/data.js) (100% estático, sin compilación):
+
+1. Abre [`js/data.js`](js/data.js).
+2. Modifica `BUSINESS` para actualizar teléfono, enlaces de mapa o dirección.
+3. Modifica `DELIVERY_CONFIG` para ajustar sectores, tarifas de despacho o monto mínimo de envío gratis.
+4. Modifica `MENU_ITEMS` para cambiar nombres, descripciones, precios en CLP o agregar nuevos productos.
+5. Para usar fotos reales del local, reemplaza los archivos dentro de `assets/` manteniendo los mismos nombres (`hero-completo.jpg`, `menu-churrasco.jpg`, `menu-papas.jpg`, `menu-promos.jpg`, `ambiente-local.jpg`).
+
+---
+
+## Publicar en GitHub Pages (`deathztalker/tiaely`)
+
+1. Haz push de la rama `main` (con **Push origin** en GitHub Desktop o `git push origin main`).
+2. En GitHub abre tu repositorio `deathztalker/tiaely` y entra a **Settings → Pages**.
+3. En **Build and deployment → Source**, elige **GitHub Actions**.
+4. Cada push a `main` ejecutará `.github/workflows/deploy.yml` y publicará automáticamente el sitio en `https://deathztalker.github.io/tiaely/`.

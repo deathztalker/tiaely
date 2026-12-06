@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Completos Tía Eli · La Campiña, Talca | Retiro y Delivery</title>
+  <meta
+    name="description"
+    content="Completos Tía Eli en Calle Nueve Oriente, La Campiña, Talca. Arma tu pedido con retiro en el local o delivery automatizado por WhatsApp. 4,7 ★ en Google. Vie y Sáb hasta las 04:00 AM."
+  />
+  <meta name="theme-color" content="#120E0C" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Completos Tía Eli · La Campiña, Talca" />
+  <meta
+    property="og:description"
+    content="Completos talquinos, churrascos, papas y promos bajón. Pide con retiro en local o delivery directo por WhatsApp."
+  />
+  <meta property="og:image" content="./assets/hero-completo.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Completos Tía Eli · La Campiña, Talca" />
+  <meta
+    name="twitter:description"
+    content="4,7 ★ en Google Maps · Retiro en Calle Nueve Oriente o Delivery en La Campiña y sectores cercanos."
+  />
+  <meta name="twitter:image" content="./assets/hero-completo.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FastFoodRestaurant",
+      "name": "Completos Tía Eli",
+      "servesCuisine": ["Comida rápida chilena", "Completos talquinos", "Churrascos", "Papas fritas"],
+      "priceRange": "$1.000 - $5.000",
+      "telephone": "+56 9 5630 9478",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Nueve Oriente, La Campiña",
+        "addressLocality": "Talca",
+        "addressRegion": "Maule",
+        "addressCountry": "CL"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -35.4601,
+        "longitude": -71.6625
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "18"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday", "Thursday", "Sunday"],
+          "opens": "19:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday", "Saturday"],
+          "opens": "19:00",
+          "closes": "04:00"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#carta">Saltar a la carta</a>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Completos Tía Eli - Inicio">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-name">Completos Tía Eli</span>
+          <span class="brand-sub">La Campiña · Talca</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#carta">La Carta</a>
+        <a href="#historia">Nuestro Sello</a>
+        <a href="#respaldo">Opiniones</a>
+        <a href="#ubicacion">Horarios y Mapa</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="header-status-pill" class="status-pill header-status-pill" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="status-label">Consultando...</span>
+        </span>
+
+        <button
+          id="open-cart-btn"
+          class="cart-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>Mi Pedido</span>
+          <span id="header-cart-count" class="cart-badge tabular">0</span>
+        </button>
+
+        <button
+          id="menu-toggle-btn"
+          class="menu-toggle"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden>
+      <a href="#carta">La Carta</a>
+      <a href="#historia">Nuestro Sello</a>
+      <a href="#respaldo">4,7 ★ en Google</a>
+      <a href="#ubicacion">Horarios y Mapa</a>
+      <a href="tel:+56956309478">Llamar: +56 9 5630 9478</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="chip-badge chip-badge--gold">★ 4,7 en Google · 18 opiniones</span>
+            <span class="chip-badge chip-badge--night">Trasnoche Vie &amp; Sáb hasta 04:00 AM</span>
+          </div>
+
+          <h1 class="hero-title">
+            El bajón de <span class="highlight">La Campiña</span>, recién salido y al estilo talquino.
+          </h1>
+
+          <p class="hero-lead">
+            En <strong>Calle Nueve Oriente, Talca</strong> te esperamos con completos generosos en pan tibio, churrascos a la plancha, promos bajón y precios de barrio entre <strong>$1.000 y $5.000</strong>.
+          </p>
+
+          <div class="hero-live-status" aria-live="polite">
+            <div class="hero-status-left">
+              <span id="hero-status-pill" class="status-pill">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="status-label">Cargando...</span>
+              </span>
+              <span id="hero-status-detail" class="live-status-detail">Consultando horario de Talca</span>
+            </div>
+            <span id="talca-clock" class="talca-clock tabular">Talca --:--</span>
+          </div>
+
+          <div class="hero-fulfillment-box">
+            <div id="hero-mode-switch" class="fulfillment-switch" role="group" aria-label="Elegir modalidad de entrega">
+              <button type="button" class="mode-btn is-active" data-mode="retiro">Retiro en local ($0)</button>
+              <button type="button" class="mode-btn" data-mode="delivery">Delivery Talca</button>
+            </div>
+            <span id="hero-mode-note" class="fulfillment-note">Retiro rápido en Calle Nueve Oriente (15–20 min)</span>
+          </div>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#carta">Armar Pedido Ahora</a>
+            <button id="repeat-last-order-btn" class="btn btn-ghost" type="button" hidden>
+              Repetir último pedido
+            </button>
+            <a
+              class="btn btn-whatsapp"
+              href="https://wa.me/56956309478?text=Hola%20T%C3%ADa%20Eli!%20Quisiera%20consultar%20por%20un%20pedido."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp Directo
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <span class="metric-value tabular">$1.000 – $5.000</span>
+              <span class="metric-label">Por persona</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value tabular">4,7 ★ / 5</span>
+              <span class="metric-label">18 reseñas Google</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">Retiro / Delivery</span>
+              <span class="metric-label">Envío gratis +$12.000*</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img
+              src="./assets/hero-completo.jpg"
+              alt="Completo italiano estilo talquino recién preparado con palta, tomate y mayonesa casera"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="hero-floating-card">
+              <div>
+                <div class="hero-floating-title">Completos Tía Eli · La Campiña</div>
+                <div class="hero-floating-sub">Pan al vapor o tostado · Mayo casera · Calle Nueve Oriente</div>
+              </div>
+              <a class="btn btn-sm btn-ghost" href="#ubicacion">Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta Interactiva -->
+    <section id="carta" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Pedido automatizado paso a paso</span>
+          <h2 class="section-title">Nuestra Carta</h2>
+          <p class="section-desc">
+            Agrega al tiro o presiona <strong>Personalizar</strong> para elegir pan, extras o quitar ingredientes. Al final generamos tu ticket automático listo para enviar por WhatsApp.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-toolbar">
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <label for="menu-search" class="sr-only">Buscar en la carta</label>
+              <input id="menu-search" type="search" placeholder="Buscar completo, churrasco, promo, papas..." autocomplete="off" />
+              <button id="menu-search-clear" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+            </div>
+
+            <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorías del menú"></div>
+          </div>
+
+          <div class="bread-bar">
+            <div class="bread-bar-info">
+              <strong>Pan predeterminado:</strong>
+              <span id="bread-description">Blandito y calentito a baño maría, el clásico sello talquino.</span>
+            </div>
+            <div id="bread-toggle" class="bread-toggle" role="group" aria-label="Elegir tipo de pan"></div>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+
+        <p class="menu-disclaimer">
+          <span>Precios referenciales acordes al rango del local ($1.000 – $5.000 CLP por unidad). *Envío gratis sobre $12.000 aplica en sector La Campiña.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Historia y Sello -->
+    <section id="historia" class="section">
+      <div class="container story-grid">
+        <div class="story-image reveal">
+          <img
+            src="./assets/ambiente-local.jpg"
+            alt="Local nocturno Completos Tía Eli iluminado en el barrio La Campiña, Talca"
+            loading="lazy"
+            width="1376"
+            height="768"
+            decoding="async"
+          />
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">Tradición de barrio en Talca</span>
+          <h2 class="section-title">El sabor casero de la Tía Eli, sin vueltas</h2>
+          <p class="section-desc">
+            Más que comida rápida al paso, somos el punto de encuentro nocturno en <strong>La Campiña</strong>. Atención cercana, porciones generosas y ese gusto casero que hace volver a los vecinos noche tras noche.
+          </p>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M8 4v2M16 4v2"/><rect x="3" y="9" width="18" height="10" rx="5"/><path d="M3 14h18"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Pan tibio al estilo Talca</h3>
+                <p>Calentito y suave para que aguante toda la palta, el tomate fresco y la mayo.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Ingredientes al instante</h3>
+                <p>Preparación rápida y fresca al momento, con porciones realmente abundantes.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Fieles en el trasnoche</h3>
+                <p>Viernes y sábados seguimos prendidos hasta las 04:00 AM para salvar el bajón.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Retiro ágil o Delivery</h3>
+                <p>Pasa directo por Calle Nueve Oriente o pide con ubicación GPS a tu domicilio.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Respaldo Google Maps -->
+    <section id="respaldo" class="section section-surface">
+      <div class="container">
+        <div class="trust-card reveal">
+          <div>
+            <span class="eyebrow">Respaldo real en Google Maps</span>
+            <div class="rating-hero">
+              <span class="rating-score tabular">4,7</span>
+              <div>
+                <div class="rating-stars" aria-label="4,7 de 5 estrellas">★★★★★</div>
+                <div class="rating-meta">Basado en <strong>18 opiniones verificadas</strong> en Google</div>
+              </div>
+            </div>
+            <p class="section-desc" style="margin-top: 1rem;">
+              Quienes pasan por Calle Nueve Oriente destacan la buena atención, el sabor casero y precios justos para disfrutar en el sector La Campiña.
+            </p>
+            <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://www.google.com/maps/search/?api=1&query=Completos+Tia+Eli+Calle+Nueve+Oriente+La+Campi%C3%B1a+Talca+Maule"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver opiniones en Google Maps
+              </a>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="https://wa.me/56956309478?text=Hola%20T%C3%ADa%20Eli!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20un%20pedido."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="trust-highlights">
+            <div class="trust-item">
+              <strong>Atención rápida y cercana</strong>
+              <span>Preparado al momento con el cariño de un emprendimiento familiar.</span>
+            </div>
+            <div class="trust-item">
+              <strong>$1 – $5.000 por persona</strong>
+              <span>Rango verificado por clientes en la ficha de Google.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Fines de semana largos</strong>
+              <span>Abiertos viernes y sábados desde las 19:00 hasta las 04:00 AM.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Fácil de ubicar</strong>
+              <span>Directo en Calle Nueve Oriente, sector La Campiña, Talca.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horarios y Ubicación -->
+    <section id="ubicacion" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Ven por el tuyo o pide antes de salir</span>
+          <h2 class="section-title">Horarios y Cómo Llegar</h2>
+          <p class="section-desc">
+            Calle Nueve Oriente, Sector La Campiña, Talca, Región del Maule · Teléfono y WhatsApp: <strong>+56 9 5630 9478</strong>.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="schedule-card reveal">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <h3 style="margin: 0; font-family: var(--font-display); font-size: 1.25rem;">Horario Semanal</h3>
+              <span id="schedule-status-pill" class="status-pill">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="status-label">Actualizando...</span>
+              </span>
+            </div>
+
+            <ul id="schedule-list" class="schedule-list"></ul>
+
+            <p style="margin: 1rem 0 0; font-size: 0.82rem; color: var(--text-muted);">
+              * Horario mostrado en hora oficial de Chile (Talca). Los turnos de viernes y sábado continúan hasta las 04:00 AM de la madrugada siguiente.
+            </p>
+          </div>
+
+          <div class="map-card reveal">
+            <div class="map-frame-wrap">
+              <iframe
+                title="Mapa de ubicación Completos Tía Eli en Calle Nueve Oriente, La Campiña, Talca"
+                src="https://maps.google.com/maps?q=Completos+Tia+Eli,+Calle+Nueve+Oriente,+La+Campi%C3%B1a,+Maule&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="location-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://www.google.com/maps/search/?api=1&query=Completos+Tia+Eli+Calle+Nueve+Oriente+La+Campi%C3%B1a+Talca+Maule"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir en Google Maps
+              </a>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="https://waze.com/ul?ll=-35.4601,-71.6625&navigate=yes"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ir con Waze
+              </a>
+              <a class="btn btn-secondary btn-sm" href="tel:+56956309478">
+                Llamar +56 9 5630 9478
+              </a>
+              <a
+                class="btn btn-whatsapp btn-sm"
+                href="https://wa.me/56956309478"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Directo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text-primary); font-family: var(--font-display);">Completos Tía Eli</strong>
+        <span> · Calle Nueve Oriente, La Campiña, Talca · Maule, Chile</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#carta">La Carta</a>
+        <a href="#ubicacion">Horarios</a>
+        <a href="tel:+56956309478">+56 9 5630 9478</a>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Completos+Tia+Eli+Calle+Nueve+Oriente+La+Campi%C3%B1a+Talca+Maule"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Maps
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra flotante móvil -->
+  <button id="mobile-cart-bar" class="mobile-cart-bar" type="button" hidden>
+    <span id="mobile-cart-summary">0 productos en tu pedido</span>
+    <span id="mobile-cart-total" class="tabular">$0 · Continuar</span>
+  </button>
+
+  <!-- Backdrop compartido -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+
+  <!-- Modal Personalizador de Producto -->
+  <section
+    id="customizer-modal"
+    class="customizer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customizer-title"
+    hidden
+  >
+    <div class="modal-header">
+      <div>
+        <h2 id="customizer-title">Personalizar producto</h2>
+        <div id="customizer-subtitle" style="font-size: 0.82rem; color: var(--text-secondary);"></div>
+      </div>
+      <button id="close-customizer-btn" class="close-btn" type="button" aria-label="Cerrar personalizador">×</button>
+    </div>
+
+    <div id="customizer-body" class="modal-body"></div>
+
+    <div class="modal-footer">
+      <div class="qty-control">
+        <button id="customizer-dec-btn" class="qty-btn" type="button" aria-label="Disminuir cantidad">−</button>
+        <span id="customizer-qty" class="qty-value tabular">1</span>
+        <button id="customizer-inc-btn" class="qty-btn" type="button" aria-label="Aumentar cantidad">+</button>
+      </div>
+      <button id="customizer-add-btn" class="btn btn-primary" type="button">
+        Agregar · <span id="customizer-total-price" class="tabular">$0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Drawer Checkout Automatizado (3 Pasos + Confirmación) -->
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="modal-header">
+      <h2 id="cart-drawer-title">Tu Pedido Automatizado</h2>
+      <button id="close-cart-btn" class="close-btn" type="button" aria-label="Cerrar pedido">×</button>
+    </div>
+
+    <div id="checkout-stepper" class="checkout-stepper" aria-label="Pasos del pedido">
+      <button type="button" class="step-pill is-active" data-step="1">1. Pedido</button>
+      <button type="button" class="step-pill" data-step="2">2. Entrega</button>
+      <button type="button" class="step-pill" data-step="3">3. Pago</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Paso 1: Resumen del Pedido -->
+      <div id="step-panel-1" class="step-panel">
+        <div id="free-delivery-banner" class="free-delivery-banner" hidden>
+          <div id="free-delivery-text"></div>
+          <div class="progress-track">
+            <div id="free-delivery-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="cart-empty" class="cart-empty">
+          Tu carrito está vacío. Agrega completos, promos o churrascos desde <strong>La Carta</strong>.
+        </div>
+
+        <ul id="cart-items" class="cart-items"></ul>
+
+        <div id="upsell-box" class="upsell-box" hidden>
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">
+            ¿Acompañas tu bajón?
+          </div>
+          <div id="upsell-list" class="upsell-list"></div>
+        </div>
+
+        <div id="history-box" class="history-box" hidden>
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">
+            Pedidos recientes en este dispositivo
+          </div>
+          <div id="history-list"></div>
+        </div>
+      </div>
+
+      <!-- Paso 2: Modalidad (Retiro o Delivery + GPS) -->
+      <div id="step-panel-2" class="step-panel" hidden>
+        <div class="option-section-title">¿Cómo quieres recibir tu pedido?</div>
+        <div class="fulfillment-cards">
+          <button type="button" class="choice-card is-active" data-fulfillment="retiro">
+            <strong>Retiro en local</strong>
+            <span>Gratis ($0) · Calle Nueve Oriente</span>
+          </button>
+          <button type="button" class="choice-card" data-fulfillment="delivery">
+            <strong>Delivery Talca</strong>
+            <span>Despacho a domicilio (desde $1.000)</span>
+          </button>
+        </div>
+
+        <div id="pickup-fields" style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.9rem;">
+          <div class="field-group">
+            <label for="pickup-eta">¿En cuánto tiempo pasas a retirar?</label>
+            <select id="pickup-eta"></select>
+          </div>
+          <div class="summary-card">
+            <strong>Dirección de retiro:</strong>
+            <span style="color: var(--text-secondary);">Calle Nueve Oriente, La Campiña, Talca.</span>
+          </div>
+        </div>
+
+        <div id="delivery-fields" style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.9rem;" hidden>
+          <div class="field-group">
+            <label for="delivery-zone">Sector / Zona de despacho</label>
+            <select id="delivery-zone"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="delivery-address">Dirección exacta (calle, pasaje y número) *</label>
+            <input id="delivery-address" type="text" placeholder="Ej: Calle Nueve Oriente #124" maxlength="120" />
+            <span id="error-address" class="field-error" hidden></span>
+          </div>
+
+          <div class="field-group">
+            <label for="delivery-ref">Referencia o color de casa (opcional)</label>
+            <input id="delivery-ref" type="text" placeholder="Ej: Reja negra frente a la plaza" maxlength="120" />
+          </div>
+
+          <div class="gps-row">
+            <button id="gps-btn" class="btn btn-secondary btn-sm" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Adjuntar mi ubicación GPS
+            </button>
+            <span id="gps-status" class="gps-status"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Datos del Cliente y Medio de Pago -->
+      <div id="step-panel-3" class="step-panel" hidden>
+        <div class="field-group">
+          <label for="customer-name">Tu nombre *</label>
+          <input id="customer-name" type="text" placeholder="Ej: Matías" maxlength="60" />
+          <span id="error-name" class="field-error" hidden></span>
+        </div>
+
+        <div class="field-group" style="margin-top: 0.75rem;">
+          <label for="customer-phone">Tu teléfono (opcional)</label>
+          <input id="customer-phone" type="tel" placeholder="Ej: +56 9 1234 5678" maxlength="25" />
+        </div>
+
+        <div style="margin-top: 0.9rem;">
+          <div class="option-section-title">Medio de pago</div>
+          <div id="payment-cards" class="payment-cards"></div>
+        </div>
+
+        <div id="cash-box" class="cash-box" style="margin-top: 0.8rem;">
+          <div class="field-group">
+            <label for="cash-given">¿Con cuánto pagas en efectivo? (para llevar vuelto)</label>
+            <input id="cash-given" type="number" min="0" step="500" placeholder="Ej: 10000" />
+            <span id="error-cash" class="field-error" hidden></span>
+          </div>
+          <div class="quick-bills">
+            <button type="button" class="bill-chip" data-bill="5000">$5.000</button>
+            <button type="button" class="bill-chip" data-bill="10000">$10.000</button>
+            <button type="button" class="bill-chip" data-bill="20000">$20.000</button>
+            <button type="button" class="bill-chip" data-bill="exact">Monto exacto</button>
+          </div>
+          <div id="cash-change-preview" class="change-result"></div>
+        </div>
+
+        <div class="field-group" style="margin-top: 0.85rem;">
+          <label for="customer-notes">Notas adicionales (opcional)</label>
+          <textarea id="customer-notes" rows="2" placeholder="Ej: Tocar timbre suave, sin cebolla, etc."></textarea>
+        </div>
+
+        <div id="checkout-summary-card" class="summary-card" style="margin-top: 0.9rem;"></div>
+      </div>
+
+      <!-- Vista Confirmación / Ticket Digital -->
+      <div id="order-confirmation" class="confirmation-card" hidden>
+        <div class="confirmation-banner">
+          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ccf0b2; font-weight: 800;">
+            Pedido generado y listo
+          </div>
+          <div id="confirmed-code" class="order-code-badge tabular">#TE-0000</div>
+          <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-primary);">
+            Envíalo ahora por WhatsApp para que la Tía Eli confirme recepción y comience la preparación.
+          </p>
+        </div>
+
+        <div id="ticket-preview" class="ticket-preview"></div>
+
+        <a id="confirmed-wa-link" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar Pedido por WhatsApp Ahora
+        </a>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+          <button id="copy-ticket-btn" class="btn btn-secondary btn-sm" type="button">Copiar resumen</button>
+          <button id="print-ticket-btn" class="btn btn-secondary btn-sm" type="button">Imprimir / PDF</button>
+        </div>
+
+        <button id="new-order-btn" class="btn btn-ghost btn-sm" type="button">
+          Hacer otro pedido
+        </button>
+      </div>
+    </div>
+
+    <div id="drawer-footer" class="drawer-footer">
+      <div class="summary-row is-total" style="border-top: 0; padding-top: 0; margin-top: 0;">
+        <span>Total estimado</span>
+        <span id="cart-total-amount" class="tabular">$0</span>
+      </div>
+
+      <div id="footer-step-1" class="drawer-nav-row" style="grid-template-columns: 1fr auto;">
+        <button id="to-step-2-btn" class="btn btn-primary" type="button">Continuar a Entrega</button>
+        <button id="clear-cart-btn" class="btn btn-secondary btn-sm" type="button">Vaciar</button>
+      </div>
+
+      <div id="footer-step-2" class="drawer-nav-row" hidden>
+        <button id="back-to-1-btn" class="btn btn-secondary" type="button">Atrás</button>
+        <button id="to-step-3-btn" class="btn btn-primary" type="button">Continuar a Pago</button>
+      </div>
+
+      <div id="footer-step-3" class="drawer-nav-row" hidden>
+        <button id="back-to-2-btn" class="btn btn-secondary" type="button">Atrás</button>
+        <button id="confirm-order-btn" class="btn btn-whatsapp" type="button">Generar Pedido y Enviar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

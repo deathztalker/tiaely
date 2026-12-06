@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Completos Tía Eli">
+  <rect width="64" height="64" rx="16" fill="#120E0C"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#F5B82E" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Pan -->
+  <rect x="8" y="21" width="48" height="24" rx="12" fill="#D99B4E"/>
+  <rect x="10" y="23" width="44" height="10" rx="5" fill="#EBB46B"/>
+  <!-- Vienesa -->
+  <rect x="6" y="27" width="52" height="10" rx="5" fill="#B9412C"/>
+  <!-- Tomate -->
+  <path d="M12 28c4-3 8 2 12-1s8 2 12-1 8 2 16 0v4c-6 2-10-1-16 1s-8-2-12 1-8-2-12 0z" fill="#E03C28"/>
+  <!-- Palta -->
+  <path d="M11 25c5-4 10 1 15-2s9 2 14-1 9 2 13-1v5c-5 2-9-1-13 1s-9-2-14 1-10-2-15 0z" fill="#6BA347"/>
+  <!-- Mayo -->
+  <path d="M14 23c3 3 6-3 9 0s6-3 9 0 6-3 9 0 6-3 9 0" fill="none" stroke="#FAF3E8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
