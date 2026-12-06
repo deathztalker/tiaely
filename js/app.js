@@ -22,6 +22,16 @@ import {
 const STATE_KEY = 'tia_eli_checkout_v2';
 const HISTORY_KEY = 'tia_eli_history_v1';
 
+const escapeHtml = (value) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+let lastFocusedEl = null;
+
 const state = {
   activeCategory: 'all',
   searchQuery: '',
@@ -30,6 +40,7 @@ const state = {
   lines: [], // [{ key, itemId, breadStyleId, extrasIds, removedTags, qty }]
   fulfillmentMode: 'retiro',
   pickupEta: DELIVERY_CONFIG.pickupEtaOptions[0],
+  pickupCustomTime: '20:00',
   deliveryZoneId: DELIVERY_CONFIG.zones[0].id,
   address: '',
   addressRef: '',
@@ -63,7 +74,10 @@ const loadPersisted = () => {
       if (parsed.fulfillmentMode === 'retiro' || parsed.fulfillmentMode === 'delivery') {
         state.fulfillmentMode = parsed.fulfillmentMode;
       }
-      if (parsed.pickupEta) state.pickupEta = parsed.pickupEta;
+      if (parsed.pickupEta && DELIVERY_CONFIG.pickupEtaOptions.includes(parsed.pickupEta)) {
+        state.pickupEta = parsed.pickupEta;
+      }
+      if (typeof parsed.pickupCustomTime === 'string') state.pickupCustomTime = parsed.pickupCustomTime;
       if (parsed.deliveryZoneId) state.deliveryZoneId = parsed.deliveryZoneId;
       if (typeof parsed.address === 'string') state.address = parsed.address;
       if (typeof parsed.addressRef === 'string') state.addressRef = parsed.addressRef;
@@ -91,6 +105,7 @@ const savePersisted = () => {
         defaultBreadStyle: state.defaultBreadStyle,
         fulfillmentMode: state.fulfillmentMode,
         pickupEta: state.pickupEta,
+        pickupCustomTime: state.pickupCustomTime,
         deliveryZoneId: state.deliveryZoneId,
         address: state.address,
         addressRef: state.addressRef,
@@ -157,6 +172,8 @@ const els = {
 
   pickupFields: document.getElementById('pickup-fields'),
   pickupEta: document.getElementById('pickup-eta'),
+  pickupCustomTimeWrap: document.getElementById('pickup-custom-time-wrap'),
+  pickupCustomTime: document.getElementById('pickup-custom-time'),
   deliveryFields: document.getElementById('delivery-fields'),
   deliveryZone: document.getElementById('delivery-zone'),
   deliveryAddress: document.getElementById('delivery-address'),
@@ -399,44 +416,51 @@ const renderMenu = () => {
   if (filtered.length === 0) {
     els.menuGrid.innerHTML = `
       <div class="menu-empty">
-        No encontramos productos para "<strong>${state.searchQuery}</strong>". Prueba buscando "italiano", "churrasco" o "papas".
+        No encontramos productos para "<strong>${escapeHtml(state.searchQuery)}</strong>". Prueba buscando "italiano", "churrasco" o "papas".
       </div>
     `;
     return;
   }
 
+  const activeBread =
+    BREAD_STYLES.find((b) => b.id === state.defaultBreadStyle) || BREAD_STYLES[0];
+
   els.menuGrid.innerHTML = filtered
     .map((item) => {
       const totalQty = getItemQtyInCart(item.id);
-      const badgeHtml = item.badge ? `<span class="menu-badge">${item.badge}</span>` : '';
+      const badgeHtml = item.badge ? `<span class="menu-badge">${escapeHtml(item.badge)}</span>` : '';
+      const breadPill = item.supportsBreadStyle
+        ? `<span class="bread-pill-inline">${escapeHtml(activeBread.shortLabel)}</span>`
+        : '';
       const customizeBtn = item.supportsExtras
-        ? `<button class="customize-btn" type="button" data-customize="${item.id}">Personalizar</button>`
+        ? `<button class="customize-btn" type="button" data-customize="${escapeHtml(item.id)}">Personalizar</button>`
         : '';
 
       const qtyOrAdd =
         totalQty > 0
           ? `
-            <div class="qty-control" aria-label="Cantidad de ${item.name}">
-              <button class="qty-btn" type="button" data-quick-dec="${item.id}" aria-label="Quitar uno de ${item.name}">−</button>
+            <div class="qty-control" aria-label="Cantidad de ${escapeHtml(item.name)}">
+              <button class="qty-btn" type="button" data-quick-dec="${escapeHtml(item.id)}" aria-label="Quitar uno de ${escapeHtml(item.name)}">−</button>
               <span class="qty-value tabular">${totalQty}</span>
-              <button class="qty-btn" type="button" data-quick-inc="${item.id}" aria-label="Agregar otro ${item.name}">+</button>
+              <button class="qty-btn" type="button" data-quick-inc="${escapeHtml(item.id)}" aria-label="Agregar otro ${escapeHtml(item.name)}">+</button>
             </div>
           `
-          : `<button class="add-btn" type="button" data-quick-inc="${item.id}">+ Agregar</button>`;
+          : `<button class="add-btn" type="button" data-quick-inc="${escapeHtml(item.id)}">+ Agregar</button>`;
 
       return `
         <article class="menu-card">
           <div class="menu-card-media">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" width="688" height="384" decoding="async" />
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" width="688" height="384" decoding="async" />
             ${badgeHtml}
           </div>
           <div class="menu-card-body">
             <div class="menu-card-top">
-              <h3 class="menu-card-title">${item.name}</h3>
+              <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
               <span class="menu-card-price tabular">${formatCLP(item.price)}</span>
             </div>
-            <p class="menu-card-desc">${item.description}</p>
+            <p class="menu-card-desc">${escapeHtml(item.description)}</p>
             <div class="menu-card-footer">
+              ${breadPill}
               ${customizeBtn}
               <div class="card-actions">
                 ${qtyOrAdd}
@@ -534,6 +558,7 @@ const openCustomizer = (itemId) => {
   const item = MENU_ITEMS.find((m) => m.id === itemId);
   if (!item || !els.customizerModal) return;
 
+  lastFocusedEl = document.activeElement;
   customizerState.itemId = itemId;
   customizerState.breadStyleId = state.defaultBreadStyle;
   customizerState.extrasIds.clear();
@@ -550,6 +575,10 @@ const closeCustomizer = () => {
   if (!els.customizerModal) return;
   els.customizerModal.hidden = true;
   syncBackdrop();
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
 };
 
 /* ==========================================================================
@@ -559,9 +588,13 @@ const closeCustomizer = () => {
 const populateStaticSelects = () => {
   if (els.pickupEta) {
     els.pickupEta.innerHTML = DELIVERY_CONFIG.pickupEtaOptions
-      .map((opt) => `<option value="${opt}">${opt}</option>`)
+      .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
       .join('');
     els.pickupEta.value = state.pickupEta;
+  }
+
+  if (els.pickupCustomTime) {
+    els.pickupCustomTime.value = state.pickupCustomTime;
   }
 
   if (els.deliveryZone) {
@@ -687,14 +720,15 @@ const renderCheckout = () => {
         return `
           <li class="cart-item">
             <div class="cart-item-info">
-              <strong>${item.name}</strong>
-              ${detailParts.length ? `<div class="cart-item-details">${detailParts.join(' · ')}</div>` : ''}
+              <strong>${escapeHtml(item.name)}</strong>
+              ${detailParts.length ? `<div class="cart-item-details">${escapeHtml(detailParts.join(' · '))}</div>` : ''}
               <span class="cart-item-meta tabular">${line.qty} × ${formatCLP(unit)} = ${formatCLP(unit * line.qty)}</span>
+              <button class="remove-line-btn" type="button" data-line-remove="${escapeHtml(line.key)}">Eliminar</button>
             </div>
             <div class="qty-control">
-              <button class="qty-btn" type="button" data-line-dec="${line.key}" aria-label="Quitar uno">−</button>
+              <button class="qty-btn" type="button" data-line-dec="${escapeHtml(line.key)}" aria-label="Quitar uno">−</button>
               <span class="qty-value tabular">${line.qty}</span>
-              <button class="qty-btn" type="button" data-line-inc="${line.key}" aria-label="Agregar uno">+</button>
+              <button class="qty-btn" type="button" data-line-inc="${escapeHtml(line.key)}" aria-label="Agregar uno">+</button>
             </div>
           </li>
         `;
@@ -728,7 +762,7 @@ const renderCheckout = () => {
         (ord, idx) => `
           <div class="history-item">
             <div>
-              <strong>${ord.orderCode}</strong>
+              <strong>${escapeHtml(ord.orderCode)}</strong>
               <span style="color: var(--text-secondary);"> · ${ord.fulfillmentMode === 'delivery' ? 'Delivery' : 'Retiro'} · ${formatCLP(ord.total)}</span>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" data-repeat-idx="${idx}">Repetir</button>
@@ -743,6 +777,10 @@ const renderCheckout = () => {
     card.classList.toggle('is-active', card.dataset.fulfillment === state.fulfillmentMode);
   });
   if (els.pickupFields) els.pickupFields.hidden = state.fulfillmentMode !== 'retiro';
+  if (els.pickupCustomTimeWrap) {
+    els.pickupCustomTimeWrap.hidden =
+      state.fulfillmentMode !== 'retiro' || state.pickupEta !== 'Programar hora';
+  }
   if (els.deliveryFields) els.deliveryFields.hidden = state.fulfillmentMode !== 'delivery';
 
   // Paso 3: Pago y resumen
@@ -762,10 +800,15 @@ const renderCheckout = () => {
   }
 
   if (els.checkoutSummaryCard) {
+    const pickupSummary =
+      state.pickupEta === 'Programar hora' && state.pickupCustomTime
+        ? `Retiro programado (${state.pickupCustomTime} hrs)`
+        : `Retiro en local (${state.pickupEta})`;
+
     const modeLabel =
       state.fulfillmentMode === 'delivery'
         ? `Delivery (${totals.zone.name})`
-        : `Retiro en local (${state.pickupEta})`;
+        : pickupSummary;
 
     const feeLabel =
       state.fulfillmentMode === 'retiro'
@@ -785,6 +828,7 @@ const renderCheckout = () => {
 
 const openDrawer = (targetStep = null) => {
   if (!els.cartDrawer) return;
+  lastFocusedEl = document.activeElement;
   if (targetStep) state.step = targetStep;
   els.cartDrawer.hidden = false;
   els.openCartBtn?.setAttribute('aria-expanded', 'true');
@@ -798,6 +842,10 @@ const closeDrawer = () => {
   els.cartDrawer.hidden = true;
   els.openCartBtn?.setAttribute('aria-expanded', 'false');
   syncBackdrop();
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
 };
 
 const clearValidationErrors = () => {
@@ -870,6 +918,7 @@ els.breadToggle?.addEventListener('click', (event) => {
   state.defaultBreadStyle = btn.dataset.bread;
   savePersisted();
   renderBreadToggle();
+  renderMenu();
 });
 
 els.menuGrid?.addEventListener('click', (event) => {
@@ -971,6 +1020,14 @@ els.checkoutStepper?.addEventListener('click', (event) => {
 });
 
 els.cartItems?.addEventListener('click', (event) => {
+  const removeBtn = event.target.closest('[data-line-remove]');
+  if (removeBtn) {
+    state.lines = state.lines.filter((l) => l.key !== removeBtn.dataset.lineRemove);
+    savePersisted();
+    renderMenu();
+    renderCheckout();
+    return;
+  }
   const incBtn = event.target.closest('[data-line-inc]');
   if (incBtn) adjustLineQty(incBtn.dataset.lineInc, 1);
   const decBtn = event.target.closest('[data-line-dec]');
@@ -1020,6 +1077,13 @@ document.querySelectorAll('[data-fulfillment]').forEach((card) => {
 els.pickupEta?.addEventListener('change', (e) => {
   state.pickupEta = e.target.value;
   savePersisted();
+  renderCheckout();
+});
+
+els.pickupCustomTime?.addEventListener('input', (e) => {
+  state.pickupCustomTime = e.target.value;
+  savePersisted();
+  renderCheckout();
 });
 
 els.deliveryZone?.addEventListener('change', (e) => {
@@ -1182,6 +1246,7 @@ els.confirmOrderBtn?.addEventListener('click', () => {
     lines: state.lines.map((l) => ({ ...l })),
     fulfillmentMode: state.fulfillmentMode,
     pickupEta: state.pickupEta,
+    pickupCustomTime: state.pickupCustomTime,
     deliveryZoneId: state.deliveryZoneId,
     address: state.address,
     addressRef: state.addressRef,

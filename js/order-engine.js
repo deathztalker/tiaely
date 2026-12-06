@@ -294,6 +294,7 @@ export function buildOrderTicketText(payload) {
     lines = [],
     fulfillmentMode = 'retiro',
     pickupEta = DELIVERY_CONFIG.pickupEtaOptions[0],
+    pickupCustomTime = '',
     deliveryZoneId = 'la-campina',
     address = '',
     addressRef = '',
@@ -328,7 +329,11 @@ export function buildOrderTicketText(payload) {
   ];
 
   if (fulfillmentMode === 'retiro') {
-    out.push(`*Retiro estimado:* ${pickupEta}`);
+    const etaLine =
+      pickupEta === 'Programar hora' && pickupCustomTime && pickupCustomTime.trim()
+        ? `Programado para las ${pickupCustomTime.trim()} hrs`
+        : pickupEta;
+    out.push(`*Retiro estimado:* ${etaLine}`);
   } else {
     out.push(`*Dirección:* ${address.trim()}`);
     if (addressRef && addressRef.trim()) {

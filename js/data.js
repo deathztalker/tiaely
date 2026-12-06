@@ -48,7 +48,7 @@ export const DELIVERY_CONFIG = {
     'Lo antes posible (15–20 min)',
     'En 30 minutos',
     'En 45 minutos',
-    'Programar hora (indicar en notas)',
+    'Programar hora',
   ],
   zones: [
     {

@@ -10,9 +10,40 @@ Landing page HD/4K responsiva con sistema automatizado de pedidos (**Retiro en l
   - Selector de pan estilo talquino (*Pan al vapor* / *Pan tostado*).
   - Modal personalizador por producto para sumar extras (*Extra palta*, *Extra queso fundido*, *Extra tocino*, *Pote mayo casera*) o marcar quites (*Sin tomate*, *Sin mayo*, etc.).
 - **Checkout automatizado de 3 pasos (Retiro o Delivery):**
-  - **Retiro en local ($0):** Elección de tiempo estimado de retiro.
+  - **Retiro en local ($0):** Elección de tiempo estimado o programación de hora exacta.
   - **Delivery Talca:** Selector de zonas con tarifa automática, barra de progreso para envío gratis en La Campiña sobre `$12.000`, ingreso de dirección/referencia y botón para adjuntar **ubicación GPS**.
   - **Pago y ticket `#TE-XXXX`:** Cálculo automático de vuelto para pagos en efectivo, validación de campos, historial de últimos pedidos en el dispositivo (*Repetir pedido*), copia al portapapeles, impresión/PDF y envío directo por **WhatsApp**.
+
+---
+
+## Estructura del repositorio
+
+```text
+tiaely/
+├── index.html                  # Página principal semántica + JSON-LD + PWA manifest
+├── 404.html                    # Página 404 para GitHub Pages
+├── manifest.webmanifest        # Manifiesto Web App (PWA)
+├── robots.txt                  # Reglas de indexación
+├── sitemap.xml                 # Sitemap XML público
+├── .nojekyll                   # Desactiva procesamiento Jekyll en GitHub Pages
+├── .gitattributes              # Normalización LF y archivos binarios
+├── .gitignore
+├── .github/workflows/deploy.yml# Deploy automático a GitHub Pages
+├── css/
+│   └── styles.css              # Sistema visual HD/4K responsivo (320px a 3840px)
+├── js/
+│   ├── data.js                 # Configuración editable del negocio, zonas y carta
+│   ├── order-engine.js         # Motor puro de horarios, totales, validación y ticket WhatsApp
+│   └── app.js                  # Controlador interactivo de UI y checkout
+└── assets/
+    ├── favicon.svg
+    ├── hero-completo.jpg
+    ├── menu-churrasco.jpg
+    ├── menu-papas.jpg
+    ├── menu-promos.jpg
+    ├── menu-bebidas.svg
+    └── ambiente-local.jpg
+```
 
 ---
 

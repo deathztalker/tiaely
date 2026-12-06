@@ -10,15 +10,22 @@
   />
   <meta name="theme-color" content="#120E0C" />
 
+  <!-- Canonical & PWA Manifest -->
+  <link rel="canonical" href="https://deathztalker.github.io/tiaely/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
+  <meta property="og:url" content="https://deathztalker.github.io/tiaely/" />
   <meta property="og:title" content="Completos Tía Eli · La Campiña, Talca" />
   <meta
     property="og:description"
     content="Completos talquinos, churrascos, papas y promos bajón. Pide con retiro en local o delivery directo por WhatsApp."
   />
-  <meta property="og:image" content="./assets/hero-completo.jpg" />
+  <meta property="og:image" content="https://deathztalker.github.io/tiaely/assets/hero-completo.jpg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Completos Tía Eli · La Campiña, Talca" />
@@ -26,7 +33,7 @@
     name="twitter:description"
     content="4,7 ★ en Google Maps · Retiro en Calle Nueve Oriente o Delivery en La Campiña y sectores cercanos."
   />
-  <meta name="twitter:image" content="./assets/hero-completo.jpg" />
+  <meta name="twitter:image" content="https://deathztalker.github.io/tiaely/assets/hero-completo.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,6 +49,8 @@
       "@context": "https://schema.org",
       "@type": "FastFoodRestaurant",
       "name": "Completos Tía Eli",
+      "url": "https://deathztalker.github.io/tiaely/",
+      "image": "https://deathztalker.github.io/tiaely/assets/hero-completo.jpg",
       "servesCuisine": ["Comida rápida chilena", "Completos talquinos", "Churrascos", "Papas fritas"],
       "priceRange": "$1.000 - $5.000",
       "telephone": "+56 9 5630 9478",
@@ -246,6 +255,30 @@
           </p>
         </div>
 
+        <div class="how-it-works reveal" aria-label="Cómo hacer tu pedido">
+          <div class="how-step">
+            <span class="how-step-num tabular">1</span>
+            <div class="how-step-text">
+              <strong>Elige y personaliza</strong>
+              <span>Pan al vapor o tostado, extras y quites</span>
+            </div>
+          </div>
+          <div class="how-step">
+            <span class="how-step-num tabular">2</span>
+            <div class="how-step-text">
+              <strong>Retiro ($0) o Delivery</strong>
+              <span>Con hora estimada o ubicación GPS</span>
+            </div>
+          </div>
+          <div class="how-step">
+            <span class="how-step-num tabular">3</span>
+            <div class="how-step-text">
+              <strong>Ticket listo en WhatsApp</strong>
+              <span>Código de orden y vuelto calculado</span>
+            </div>
+          </div>
+        </div>
+
         <div class="menu-controls">
           <div class="menu-toolbar">
             <div class="search-box">
@@ -364,10 +397,10 @@
                 <div class="rating-meta">Basado en <strong>18 opiniones verificadas</strong> en Google</div>
               </div>
             </div>
-            <p class="section-desc" style="margin-top: 1rem;">
+            <p class="section-desc section-desc-spaced">
               Quienes pasan por Calle Nueve Oriente destacan la buena atención, el sabor casero y precios justos para disfrutar en el sector La Campiña.
             </p>
-            <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <div class="trust-actions">
               <a
                 class="btn btn-primary btn-sm"
                 href="https://www.google.com/maps/search/?api=1&query=Completos+Tia+Eli+Calle+Nueve+Oriente+La+Campi%C3%B1a+Talca+Maule"
@@ -422,7 +455,7 @@
 
         <div class="location-grid">
           <div class="schedule-card reveal">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div class="schedule-header">
               <h3 style="margin: 0; font-family: var(--font-display); font-size: 1.25rem;">Horario Semanal</h3>
               <span id="schedule-status-pill" class="status-pill">
                 <span class="dot" aria-hidden="true"></span>
@@ -432,7 +465,7 @@
 
             <ul id="schedule-list" class="schedule-list"></ul>
 
-            <p style="margin: 1rem 0 0; font-size: 0.82rem; color: var(--text-muted);">
+            <p class="schedule-footnote">
               * Horario mostrado en hora oficial de Chile (Talca). Los turnos de viernes y sábado continúan hasta las 04:00 AM de la madrugada siguiente.
             </p>
           </div>
@@ -486,7 +519,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong style="color: var(--text-primary); font-family: var(--font-display);">Completos Tía Eli</strong>
+        <strong class="footer-brand">Completos Tía Eli</strong>
         <span> · Calle Nueve Oriente, La Campiña, Talca · Maule, Chile</span>
       </div>
 
@@ -610,10 +643,14 @@
           </button>
         </div>
 
-        <div id="pickup-fields" style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.9rem;">
+        <div id="pickup-fields" class="field-stack">
           <div class="field-group">
             <label for="pickup-eta">¿En cuánto tiempo pasas a retirar?</label>
             <select id="pickup-eta"></select>
+          </div>
+          <div id="pickup-custom-time-wrap" class="field-group" hidden>
+            <label for="pickup-custom-time">Hora aproximada de retiro</label>
+            <input id="pickup-custom-time" type="time" value="20:00" />
           </div>
           <div class="summary-card">
             <strong>Dirección de retiro:</strong>
@@ -621,7 +658,7 @@
           </div>
         </div>
 
-        <div id="delivery-fields" style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.9rem;" hidden>
+        <div id="delivery-fields" class="field-stack" hidden>
           <div class="field-group">
             <label for="delivery-zone">Sector / Zona de despacho</label>
             <select id="delivery-zone"></select>
@@ -703,13 +740,19 @@
           </p>
         </div>
 
+        <div class="order-tracker" aria-label="Estado del pedido">
+          <div class="tracker-step is-done">1. Orden armada</div>
+          <div class="tracker-step is-current">2. Enviar WhatsApp</div>
+          <div class="tracker-step">3. En preparación</div>
+        </div>
+
         <div id="ticket-preview" class="ticket-preview"></div>
 
         <a id="confirmed-wa-link" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
           Enviar Pedido por WhatsApp Ahora
         </a>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+        <div class="confirmation-actions">
           <button id="copy-ticket-btn" class="btn btn-secondary btn-sm" type="button">Copiar resumen</button>
           <button id="print-ticket-btn" class="btn btn-secondary btn-sm" type="button">Imprimir / PDF</button>
         </div>
@@ -721,12 +764,12 @@
     </div>
 
     <div id="drawer-footer" class="drawer-footer">
-      <div class="summary-row is-total" style="border-top: 0; padding-top: 0; margin-top: 0;">
+      <div class="summary-row is-total footer-summary-row">
         <span>Total estimado</span>
         <span id="cart-total-amount" class="tabular">$0</span>
       </div>
 
-      <div id="footer-step-1" class="drawer-nav-row" style="grid-template-columns: 1fr auto;">
+      <div id="footer-step-1" class="drawer-nav-row footer-step-1-row">
         <button id="to-step-2-btn" class="btn btn-primary" type="button">Continuar a Entrega</button>
         <button id="clear-cart-btn" class="btn btn-secondary btn-sm" type="button">Vaciar</button>
       </div>

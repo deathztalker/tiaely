@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deathztalker.github.io/tiaely/sitemap.xml
