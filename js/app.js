@@ -160,7 +160,7 @@ const els = {
   scrollProgress: document.getElementById('scroll-progress'),
   heroPhotoFrame: document.getElementById('hero-photo-frame'),
   backToTopBtn: document.getElementById('back-to-top'),
-  waTooltip: document.querySelector('#floating-wa-completo .wa-completo-tooltip'),
+  waTooltip: document.querySelector('#completo-chat-btn .completo-bubble-tip'),
   emberCanvas: document.getElementById('ember-canvas'),
 
   photoLightbox: document.getElementById('photo-lightbox'),

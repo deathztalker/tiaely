@@ -2754,19 +2754,19 @@ textarea {
   color: var(--text-secondary);
 }
 
-.floating-dock {
+.quick-dock {
   position: fixed;
-  right: 0.9rem;
+  right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  z-index: 65;
+  z-index: 95;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   transition: bottom var(--transition);
 }
 
-body.has-mobile-cart-bar .floating-dock {
-  bottom: calc(5.05rem + env(safe-area-inset-bottom, 0px));
+body.has-mobile-cart-bar .quick-dock {
+  bottom: calc(5.15rem + env(safe-area-inset-bottom, 0px));
 }
 
 .back-to-top {
@@ -2801,87 +2801,100 @@ body.has-mobile-cart-bar .floating-dock {
   color: var(--text-dark);
 }
 
-@keyframes waFabPulse {
+@keyframes completoBubblePulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.48);
+    box-shadow: 0 0 0 0 rgba(44, 226, 115, 0.56);
   }
   70% {
-    box-shadow: 0 0 0 11px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 13px rgba(44, 226, 115, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 0 rgba(44, 226, 115, 0);
   }
 }
 
-.wa-completo-fab {
+.completo-bubble {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 50px;
-  padding: 4px 7px;
-  border-radius: 26px 26px 8px 26px;
-  background: linear-gradient(145deg, rgba(31, 24, 20, 0.96), rgba(14, 11, 9, 0.96));
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(37, 211, 102, 0.78);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(245, 184, 46, 0.16), 0 0 20px rgba(37, 211, 102, 0.22);
+  width: 74px;
+  height: 56px;
+  padding: 5px 8px;
+  border-radius: 28px 28px 6px 28px;
+  background: linear-gradient(145deg, #2ce273 0%, #20c05c 58%, #138f52 100%);
+  border: 2px solid rgba(250, 243, 232, 0.42);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 26px rgba(37, 211, 102, 0.44);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.wa-completo-fab::before {
+.completo-bubble::before {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: -3px;
   border-radius: inherit;
   pointer-events: none;
-  animation: waFabPulse 2.8s ease-out infinite;
+  animation: completoBubblePulse 2.8s ease-out infinite;
 }
 
-.wa-completo-fab:hover,
-.wa-completo-fab:focus-visible {
-  transform: translateY(-3px) scale(1.04);
-  border-color: #2ee272;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 24px rgba(37, 211, 102, 0.38);
+.completo-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+  background: #149354;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  border-bottom-right-radius: 3px;
+  pointer-events: none;
 }
 
-.wa-completo-art {
-  width: 48px;
-  height: 32px;
+.completo-bubble:hover,
+.completo-bubble:focus-visible {
+  transform: translateY(-3px) scale(1.05);
+  border-color: #faf3e8;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 30px rgba(44, 226, 115, 0.56);
+}
+
+.completo-bubble-art {
+  width: 56px;
+  height: 38px;
+  filter: drop-shadow(0 3px 5px rgba(10, 7, 5, 0.55));
   transition: transform var(--transition);
 }
 
-.wa-completo-fab:hover .wa-completo-art {
-  transform: rotate(-4deg) scale(1.05);
+.completo-bubble:hover .completo-bubble-art {
+  transform: rotate(-4deg) scale(1.06);
 }
 
-.wa-completo-badge {
+.completo-bubble-badge {
   position: absolute;
-  top: -6px;
-  right: -4px;
-  width: 22px;
-  height: 22px;
+  top: -7px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--accent-whatsapp);
-  color: #052611;
-  border: 2px solid var(--bg-base);
+  background: #120d0a;
+  color: #ffffff;
+  border: 2px solid #2ce273;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
-.wa-completo-tooltip {
+.completo-bubble-tip {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 12px);
   right: 0;
   white-space: nowrap;
-  padding: 0.36rem 0.72rem;
+  padding: 0.38rem 0.78rem;
   border-radius: var(--radius-pill);
   background: rgba(14, 11, 9, 0.96);
-  border: 1px solid rgba(37, 211, 102, 0.55);
+  border: 1px solid rgba(44, 226, 115, 0.65);
   color: var(--text-primary);
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 700;
   box-shadow: var(--shadow-md);
   opacity: 0;
@@ -2892,8 +2905,8 @@ body.has-mobile-cart-bar .floating-dock {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .wa-completo-fab:hover .wa-completo-tooltip,
-  .wa-completo-fab:focus-visible .wa-completo-tooltip {
+  .completo-bubble:hover .completo-bubble-tip,
+  .completo-bubble:focus-visible .completo-bubble-tip {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -2935,8 +2948,8 @@ body.has-mobile-cart-bar .floating-dock {
 }
 
 @media (min-width: 768px) {
-  .floating-dock,
-  body.has-mobile-cart-bar .floating-dock {
+  .quick-dock,
+  body.has-mobile-cart-bar .quick-dock {
     bottom: 1.5rem;
     right: 1.5rem;
   }
@@ -3190,7 +3203,7 @@ body.has-mobile-cart-bar .floating-dock {
   .menu-card.is-just-added,
   .menu-card-enter,
   .bento-card.is-just-added,
-  .wa-completo-fab::before,
+  .completo-bubble::before,
   .field-group input.is-invalid,
   .field-group select.is-invalid {
     animation: none !important;
@@ -3498,13 +3511,17 @@ body.has-mobile-cart-bar .floating-dock {
 }
 
 @media (max-width: 360px) {
-  .floating-dock {
+  .quick-dock {
     right: 0.7rem;
     gap: 0.45rem;
   }
-  .wa-completo-fab {
-    width: 58px;
-    height: 46px;
+  .completo-bubble {
+    width: 66px;
+    height: 50px;
+  }
+  .completo-bubble-art {
+    width: 48px;
+    height: 32px;
   }
   .brand-mark {
     width: 34px;
@@ -3540,7 +3557,7 @@ body.has-mobile-cart-bar .floating-dock {
 }
 
 @media print {
-  .floating-dock {
+  .quick-dock {
     display: none !important;
   }
   body * {
