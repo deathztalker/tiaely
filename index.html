@@ -38,6 +38,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./assets/hero-completo.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -354,6 +355,12 @@
               height="768"
               decoding="async"
             />
+            <button class="bento-zoom-btn" type="button" data-preview-item="completo-italiano" aria-label="Ver foto ampliada de Completo Italiano Talquino">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+            </button>
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-tag">El favorito del barrio</span>
@@ -385,6 +392,12 @@
               height="768"
               decoding="async"
             />
+            <button class="bento-zoom-btn" type="button" data-preview-item="churrasco-italiano" aria-label="Ver foto ampliada de Churrasco Italiano">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+            </button>
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-tag">A la plancha</span>
@@ -406,6 +419,12 @@
               height="768"
               decoding="async"
             />
+            <button class="bento-zoom-btn" type="button" data-preview-item="combo-duo-trasnoche" aria-label="Ver foto ampliada de Combo para Compartir">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+            </button>
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-tag">Para compartir</span>
@@ -482,6 +501,8 @@
             <div id="bread-toggle" class="bread-toggle" role="group" aria-label="Elegir tipo de pan"></div>
           </div>
         </div>
+
+        <div id="menu-results-meta" class="menu-results-meta" aria-live="polite" hidden></div>
 
         <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
 

@@ -199,6 +199,16 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: rgba(245, 184, 46, 0.28);
+  color: var(--text-primary);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button,
 input,
 select,
@@ -1170,6 +1180,17 @@ textarea {
   box-shadow: inset 0 0 0 1px rgba(107, 163, 71, 0.45);
 }
 
+.menu-results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
@@ -1184,6 +1205,12 @@ textarea {
   background: var(--bg-surface);
   border: 1px dashed var(--border-subtle);
   color: var(--text-secondary);
+}
+
+.menu-empty-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  justify-content: center;
 }
 
 .menu-card {
@@ -1677,6 +1704,32 @@ textarea {
   transform: scale(1.04);
 }
 
+.bento-zoom-btn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(14, 11, 9, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-specular);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.bento-zoom-btn:hover {
+  background: var(--accent-mustard);
+  border-color: var(--accent-mustard);
+  color: var(--text-dark);
+  transform: scale(1.06);
+}
+
 .bento-scrim {
   position: absolute;
   inset: 0;
@@ -2034,6 +2087,28 @@ textarea {
   border: 1px solid var(--border-subtle);
 }
 
+.cart-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.72rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.cart-item-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.cart-item-info {
+  min-width: 0;
+}
+
 .cart-item-info strong {
   display: block;
   font-size: 0.93rem;
@@ -2143,9 +2218,16 @@ textarea {
   font-size: 0.92rem;
 }
 
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
 .field-group input.is-invalid,
 .field-group select.is-invalid {
   border-color: var(--accent-tomato);
+  animation: fieldShake 320ms ease;
 }
 
 .field-error {
@@ -2219,9 +2301,14 @@ textarea {
   cursor: pointer;
 }
 
-.bill-chip:hover {
+.bill-chip:hover,
+.bill-chip.is-active {
   border-color: var(--accent-mustard);
   color: var(--accent-mustard);
+}
+
+.bill-chip.is-active {
+  background: rgba(245, 184, 46, 0.16);
 }
 
 .change-result {
@@ -2406,6 +2493,73 @@ textarea {
   text-align: center;
   box-shadow: var(--shadow-md);
   animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast--with-action {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  padding: 0.58rem 0.65rem 0.58rem 1rem;
+}
+
+.toast-action-btn {
+  min-height: 30px;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-mustard);
+  color: var(--text-dark);
+  border: 0;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition);
+}
+
+.toast-action-btn:hover {
+  background: var(--accent-mustard-hover);
+}
+
+/* Custom Dark Scrollbars (Windows Chrome / Edge / Opera GX) */
+.drawer-body,
+.modal-body,
+.ticket-preview,
+.lightbox-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 184, 46, 0.32) transparent;
+}
+
+.drawer-body::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.ticket-preview::-webkit-scrollbar,
+.lightbox-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.drawer-body::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.ticket-preview::-webkit-scrollbar-track,
+.lightbox-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drawer-body::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.ticket-preview::-webkit-scrollbar-thumb,
+.lightbox-body::-webkit-scrollbar-thumb {
+  background: rgba(245, 184, 46, 0.3);
+  border-radius: 999px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover,
+.ticket-preview::-webkit-scrollbar-thumb:hover,
+.lightbox-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 184, 46, 0.55);
 }
 
 @media (pointer: coarse) {
@@ -3006,6 +3160,10 @@ body.has-mobile-cart-bar .floating-dock {
   .brand-name {
     font-size: 0.96rem;
   }
+  .cart-item-thumb {
+    width: 44px;
+    height: 44px;
+  }
   .step-icon {
     display: none;
   }
@@ -3046,7 +3204,9 @@ body.has-mobile-cart-bar .floating-dock {
   .menu-card.is-just-added,
   .menu-card-enter,
   .bento-card.is-just-added,
-  .wa-completo-fab::before {
+  .wa-completo-fab::before,
+  .field-group input.is-invalid,
+  .field-group select.is-invalid {
     animation: none !important;
   }
   .ember-canvas {

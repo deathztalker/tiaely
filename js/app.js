@@ -9,6 +9,7 @@ import {
 } from './data.js';
 import {
   formatCLP,
+  getSantiagoParts,
   getBusinessStatus,
   computeLineKey,
   getLineUnitPrice,
@@ -30,6 +31,15 @@ const escapeHtml = (value) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
+const getDefaultPickupTime = () => {
+  const future = new Date(Date.now() + 45 * 60000);
+  const { hour, minute } = getSantiagoParts(future);
+  const roundedMin = Math.ceil(minute / 5) * 5;
+  const finalHour = (hour + Math.floor(roundedMin / 60)) % 24;
+  const finalMin = roundedMin % 60;
+  return `${String(finalHour).padStart(2, '0')}:${String(finalMin).padStart(2, '0')}`;
+};
+
 let lastFocusedEl = null;
 
 const state = {
@@ -40,7 +50,7 @@ const state = {
   lines: [], // [{ key, itemId, breadStyleId, extrasIds, removedTags, qty }]
   fulfillmentMode: 'retiro',
   pickupEta: DELIVERY_CONFIG.pickupEtaOptions[0],
-  pickupCustomTime: '20:00',
+  pickupCustomTime: getDefaultPickupTime(),
   deliveryZoneId: DELIVERY_CONFIG.zones[0].id,
   address: '',
   addressRef: '',
@@ -166,6 +176,7 @@ const els = {
   categoryTabs: document.getElementById('category-tabs'),
   breadToggle: document.getElementById('bread-toggle'),
   breadDesc: document.getElementById('bread-description'),
+  menuResultsMeta: document.getElementById('menu-results-meta'),
   menuGrid: document.getElementById('menu-grid'),
 
   headerCartCount: document.getElementById('header-cart-count'),
@@ -173,6 +184,7 @@ const els = {
   closeCartBtn: document.getElementById('close-cart-btn'),
   modalBackdrop: document.getElementById('modal-backdrop'),
   cartDrawer: document.getElementById('cart-drawer'),
+  drawerBody: document.querySelector('#cart-drawer .drawer-body'),
   checkoutStepper: document.getElementById('checkout-stepper'),
 
   stepPanel1: document.getElementById('step-panel-1'),
@@ -252,15 +264,36 @@ const els = {
   toastContainer: document.getElementById('toast-container'),
 };
 
-const showToast = (message) => {
+const showToast = (message, options = {}) => {
   if (!els.toastContainer) return;
+  const { actionLabel = '', onAction = null, duration = actionLabel ? 4600 : 2600 } = options;
   const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = message;
+  toast.className = actionLabel ? 'toast toast--with-action' : 'toast';
+
+  const msgSpan = document.createElement('span');
+  msgSpan.textContent = message;
+  toast.appendChild(msgSpan);
+
+  if (actionLabel && typeof onAction === 'function') {
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = 'toast-action-btn';
+    actionBtn.textContent = actionLabel;
+    actionBtn.addEventListener('click', () => {
+      toast.remove();
+      onAction();
+    });
+    toast.appendChild(actionBtn);
+  }
+
   els.toastContainer.appendChild(toast);
   window.setTimeout(() => {
     toast.remove();
-  }, 2600);
+  }, duration);
+};
+
+const scrollDrawerTop = () => {
+  if (els.drawerBody) els.drawerBody.scrollTop = 0;
 };
 
 const syncBackdrop = () => {
@@ -470,10 +503,27 @@ const renderMenu = () => {
     );
   });
 
+  if (els.menuResultsMeta) {
+    const hasFilter = q.length > 0 || state.activeCategory !== 'all';
+    els.menuResultsMeta.hidden = !hasFilter;
+    if (hasFilter) {
+      const catObj = MENU_CATEGORIES.find((c) => c.id === state.activeCategory);
+      const countLabel = filtered.length === 1 ? '1 producto' : `${filtered.length} productos`;
+      if (q.length > 0) {
+        els.menuResultsMeta.innerHTML = `<span>Mostrando <strong>${countLabel}</strong> para "<strong>${escapeHtml(state.searchQuery.trim())}</strong>"</span>`;
+      } else {
+        els.menuResultsMeta.innerHTML = `<span>Mostrando <strong>${countLabel}</strong> en <strong>${escapeHtml(catObj?.label || '')}</strong></span>`;
+      }
+    }
+  }
+
   if (filtered.length === 0) {
     els.menuGrid.innerHTML = `
       <div class="menu-empty">
         No encontramos productos para "<strong>${escapeHtml(state.searchQuery)}</strong>". Prueba buscando "italiano", "churrasco" o "papas".
+        <div class="menu-empty-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-reset-search>Ver toda la carta</button>
+        </div>
       </div>
     `;
     return;
@@ -812,11 +862,14 @@ const renderCheckout = () => {
 
         return `
           <li class="cart-item">
-            <div class="cart-item-info">
-              <strong>${escapeHtml(item.name)}</strong>
-              ${detailParts.length ? `<div class="cart-item-details">${escapeHtml(detailParts.join(' · '))}</div>` : ''}
-              <span class="cart-item-meta tabular">${line.qty} × ${formatCLP(unit)} = ${formatCLP(unit * line.qty)}</span>
-              <button class="remove-line-btn" type="button" data-line-remove="${escapeHtml(line.key)}">Eliminar</button>
+            <div class="cart-item-main">
+              <img class="cart-item-thumb" src="${escapeHtml(item.image)}" alt="" width="52" height="52" loading="lazy" />
+              <div class="cart-item-info">
+                <strong>${escapeHtml(item.name)}</strong>
+                ${detailParts.length ? `<div class="cart-item-details">${escapeHtml(detailParts.join(' · '))}</div>` : ''}
+                <span class="cart-item-meta tabular">${line.qty} × ${formatCLP(unit)} = ${formatCLP(unit * line.qty)}</span>
+                <button class="remove-line-btn" type="button" data-line-remove="${escapeHtml(line.key)}">Eliminar</button>
+              </div>
             </div>
             <div class="qty-control">
               <button class="qty-btn" type="button" data-line-dec="${escapeHtml(line.key)}" aria-label="Quitar uno">−</button>
@@ -878,6 +931,13 @@ const renderCheckout = () => {
 
   // Paso 3: Pago y resumen
   renderPaymentCards();
+
+  document.querySelectorAll('[data-bill]').forEach((btn) => {
+    const val = btn.dataset.bill;
+    const isExactMatch = val === 'exact' && totals.total > 0 && Number(state.cashGiven) === totals.total;
+    const isFixedMatch = val !== 'exact' && state.cashGiven !== '' && Number(state.cashGiven) === Number(val);
+    btn.classList.toggle('is-active', isExactMatch || isFixedMatch);
+  });
 
   if (els.cashChangePreview) {
     if (state.paymentMethod !== 'efectivo' || !state.cashGiven) {
@@ -948,8 +1008,11 @@ const clearValidationErrors = () => {
   if (els.errorName) els.errorName.hidden = true;
   if (els.errorCash) els.errorCash.hidden = true;
   els.deliveryAddress?.classList.remove('is-invalid');
+  els.deliveryAddress?.removeAttribute('aria-invalid');
   els.customerName?.classList.remove('is-invalid');
+  els.customerName?.removeAttribute('aria-invalid');
   els.cashGiven?.classList.remove('is-invalid');
+  els.cashGiven?.removeAttribute('aria-invalid');
 };
 
 const repeatHistoryOrder = (idx) => {
@@ -986,6 +1049,10 @@ els.repeatLastOrderBtn?.addEventListener('click', () => repeatHistoryOrder(0));
 els.menuSearch?.addEventListener('input', (event) => {
   state.searchQuery = event.target.value;
   if (els.menuSearchClear) els.menuSearchClear.hidden = state.searchQuery.length === 0;
+  if (state.searchQuery.trim().length > 0 && state.activeCategory !== 'all') {
+    state.activeCategory = 'all';
+    renderCategoryTabs();
+  }
   renderMenu();
 });
 
@@ -1017,6 +1084,17 @@ els.breadToggle?.addEventListener('click', (event) => {
 });
 
 const handleMenuOrBentoClick = (event) => {
+  const resetBtn = event.target.closest('[data-reset-search]');
+  if (resetBtn) {
+    state.searchQuery = '';
+    state.activeCategory = 'all';
+    if (els.menuSearch) els.menuSearch.value = '';
+    if (els.menuSearchClear) els.menuSearchClear.hidden = true;
+    renderCategoryTabs();
+    renderMenu();
+    els.menuSearch?.focus();
+    return;
+  }
   const previewEl = event.target.closest('[data-preview-item]');
   if (previewEl) {
     openLightbox(previewEl.dataset.previewItem);
@@ -1193,11 +1271,52 @@ els.modalBackdrop?.addEventListener('click', () => {
   else closeDrawer();
 });
 
+const getFocusableElements = (container) => {
+  if (!container) return [];
+  const selectors = [
+    'a[href]',
+    'button:not([disabled])',
+    'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])',
+  ].join(',');
+  return Array.from(container.querySelectorAll(selectors)).filter(
+    (el) => !el.hidden && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden'
+  );
+};
+
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  if (els.photoLightbox?.classList.contains('is-open')) closeLightbox();
-  else if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
-  else if (els.cartDrawer?.classList.contains('is-open')) closeDrawer();
+  if (event.key === 'Escape') {
+    if (els.photoLightbox?.classList.contains('is-open')) closeLightbox();
+    else if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
+    else if (els.cartDrawer?.classList.contains('is-open')) closeDrawer();
+    return;
+  }
+
+  if (event.key === 'Tab') {
+    const activeDialog = els.photoLightbox?.classList.contains('is-open')
+      ? els.photoLightbox
+      : els.customizerModal?.classList.contains('is-open')
+        ? els.customizerModal
+        : els.cartDrawer?.classList.contains('is-open')
+          ? els.cartDrawer
+          : null;
+
+    if (!activeDialog) return;
+    const focusables = getFocusableElements(activeDialog);
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 
 els.checkoutStepper?.addEventListener('click', (event) => {
@@ -1207,11 +1326,13 @@ els.checkoutStepper?.addEventListener('click', (event) => {
   if (target > 1 && state.lines.length === 0) return;
   if (target === 3 && state.fulfillmentMode === 'delivery' && state.address.trim().length < 6) {
     state.step = 2;
+    scrollDrawerTop();
     renderCheckout();
     showToast('Ingresa tu dirección para el delivery primero');
     return;
   }
   state.step = target;
+  scrollDrawerTop();
   renderCheckout();
 });
 
@@ -1243,20 +1364,34 @@ els.historyList?.addEventListener('click', (event) => {
 });
 
 els.clearCartBtn?.addEventListener('click', () => {
+  if (state.lines.length === 0) return;
+  const backup = state.lines.map((l) => ({ ...l }));
   state.lines = [];
   savePersisted();
   renderMenu();
   renderCheckout();
+  showToast('Pedido vaciado', {
+    actionLabel: 'Deshacer',
+    onAction: () => {
+      state.lines = backup;
+      savePersisted();
+      renderMenu();
+      renderCheckout();
+      showToast('Pedido restaurado');
+    },
+  });
 });
 
 els.toStep2Btn?.addEventListener('click', () => {
   if (state.lines.length === 0) return;
   state.step = 2;
+  scrollDrawerTop();
   renderCheckout();
 });
 
 els.backTo1Btn?.addEventListener('click', () => {
   state.step = 1;
+  scrollDrawerTop();
   renderCheckout();
 });
 
@@ -1333,15 +1468,18 @@ els.toStep3Btn?.addEventListener('click', () => {
       els.errorAddress.hidden = false;
     }
     els.deliveryAddress?.classList.add('is-invalid');
+    els.deliveryAddress?.setAttribute('aria-invalid', 'true');
     els.deliveryAddress?.focus();
     return;
   }
   state.step = 3;
+  scrollDrawerTop();
   renderCheckout();
 });
 
 els.backTo2Btn?.addEventListener('click', () => {
   state.step = 2;
+  scrollDrawerTop();
   renderCheckout();
 });
 
@@ -1415,21 +1553,25 @@ els.confirmOrderBtn?.addEventListener('click', () => {
       els.errorName.textContent = check.errors.customerName;
       els.errorName.hidden = false;
       els.customerName?.classList.add('is-invalid');
+      els.customerName?.setAttribute('aria-invalid', 'true');
       els.customerName?.focus();
     }
     if (check.errors.cashGiven && els.errorCash) {
       els.errorCash.textContent = check.errors.cashGiven;
       els.errorCash.hidden = false;
       els.cashGiven?.classList.add('is-invalid');
+      els.cashGiven?.setAttribute('aria-invalid', 'true');
     }
     if (check.errors.address) {
       state.step = 2;
+      scrollDrawerTop();
       renderCheckout();
       if (els.errorAddress) {
         els.errorAddress.textContent = check.errors.address;
         els.errorAddress.hidden = false;
       }
       els.deliveryAddress?.classList.add('is-invalid');
+      els.deliveryAddress?.setAttribute('aria-invalid', 'true');
     }
     return;
   }
@@ -1478,6 +1620,7 @@ els.confirmOrderBtn?.addEventListener('click', () => {
   if (els.confirmedWaLink) els.confirmedWaLink.href = waUrl;
 
   state.step = 4;
+  scrollDrawerTop();
   renderHeroFulfillment();
   renderCheckout();
   showToast(`Pedido #${orderCode} listo para enviar`);
