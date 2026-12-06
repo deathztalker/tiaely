@@ -160,6 +160,7 @@ const els = {
   scrollProgress: document.getElementById('scroll-progress'),
   heroPhotoFrame: document.getElementById('hero-photo-frame'),
   backToTopBtn: document.getElementById('back-to-top'),
+  waTooltip: document.querySelector('#floating-wa-completo .wa-completo-tooltip'),
   emberCanvas: document.getElementById('ember-canvas'),
 
   photoLightbox: document.getElementById('photo-lightbox'),
@@ -769,6 +770,9 @@ const renderCheckout = () => {
   // Badges y barra móvil
   if (els.headerCartCount) els.headerCartCount.textContent = String(totals.itemCount);
   if (els.cartTotalAmount) els.cartTotalAmount.textContent = formatCLP(totals.total);
+  if (els.waTooltip) {
+    els.waTooltip.textContent = totals.itemCount > 0 ? '¿Dudas con tu pedido? Escríbenos' : 'Pedir por WhatsApp';
+  }
 
   if (els.mobileCartBar) {
     els.mobileCartBar.hidden = totals.itemCount === 0;

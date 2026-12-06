@@ -5,14 +5,15 @@ Landing page HD/4K responsiva con sistema automatizado de pedidos (**Retiro en l
 ## Funcionalidades principales
 
 - **Estado y reloj de Talca en tiempo real (`America/Santiago`):** Indica automáticamente si el local está **Abierto** o **Cerrado**, contemplando los turnos trasnoche de viernes y sábado hasta las **04:00 AM**.
-- **Carta interactiva con buscador y personalizador:**
-  - Filtro instantáneo por texto y categorías (*Promos Bajón*, *Completos y As*, *Churrascos y Burgers*, *Papas y Bajón*, *Bebidas*).
-  - Selector de pan estilo talquino (*Pan al vapor* / *Pan tostado*).
-  - Modal personalizador por producto para sumar extras (*Extra palta*, *Extra queso fundido*, *Extra tocino*, *Pote mayo casera*) o marcar quites (*Sin tomate*, *Sin mayo*, etc.).
+- **Carta interactiva con buscador, Lightbox HD y personalizador:**
+  - Filtro instantáneo por texto y categorías (*Promos*, *Completos y As*, *Churrascos y Hamburguesas*, *Papas y Chorrillanas*, *Bebidas*).
+  - Selector de pan estilo talquino (*Pan a baño maría* / *Pan tostado*).
+  - Visor **Lightbox HD** para ampliar fotos desde los clásicos y desde la carta, más modal personalizador para sumar extras (*Extra palta*, *Extra queso fundido*, *Extra tocino*, *Pote mayo casera*) o marcar preferencias (*Sin tomate*, *Sin mayo*, etc.).
 - **Checkout automatizado de 3 pasos (Retiro o Delivery):**
   - **Retiro en local ($0):** Elección de tiempo estimado o programación de hora exacta.
   - **Delivery Talca:** Selector de zonas con tarifa automática, barra de progreso para envío gratis en La Campiña sobre `$12.000`, ingreso de dirección/referencia y botón para adjuntar **ubicación GPS**.
-  - **Pago y ticket `#TE-XXXX`:** Cálculo automático de vuelto para pagos en efectivo, validación de campos, historial de últimos pedidos en el dispositivo (*Repetir pedido*), copia al portapapeles, impresión/PDF y envío directo por **WhatsApp**.
+  - **Pago, historial y WhatsApp directo:** Cálculo automático de vuelto para efectivo, ticket `#TE-XXXX`, historial de últimos pedidos en el dispositivo (*Repetir pedido*), opción **Deshacer** al vaciar el carrito, impresión/PDF y globo flotante de **WhatsApp** con forma de completo.
+  - **Eslogan oficial:** *«Donde la noche talquina se arregla con un completo.»*
 
 ---
 
@@ -39,6 +40,10 @@ tiaely/
 │   └── app.js                  # Controlador interactivo de UI y checkout
 └── assets/
     ├── favicon.svg
+    ├── favicon-32x32.png
+    ├── apple-touch-icon.png
+    ├── icon-192.png
+    ├── icon-512.png
     ├── hero-completo.jpg
     ├── menu-churrasco.jpg
     ├── menu-papas.jpg
