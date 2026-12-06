@@ -139,6 +139,8 @@ const els = {
   heroModeSwitch: document.getElementById('hero-mode-switch'),
   heroModeNote: document.getElementById('hero-mode-note'),
   repeatLastOrderBtn: document.getElementById('repeat-last-order-btn'),
+  destacadosSection: document.getElementById('destacados'),
+  siteHeader: document.querySelector('.site-header'),
 
   menuSearch: document.getElementById('menu-search'),
   menuSearchClear: document.getElementById('menu-search-clear'),
@@ -243,11 +245,21 @@ const showToast = (message) => {
 };
 
 const syncBackdrop = () => {
-  const drawerOpen = els.cartDrawer && !els.cartDrawer.hidden;
-  const customizerOpen = els.customizerModal && !els.customizerModal.hidden;
-  const anyOpen = Boolean(drawerOpen || customizerOpen);
-  if (els.modalBackdrop) els.modalBackdrop.hidden = !anyOpen;
+  const drawerOpen = Boolean(els.cartDrawer?.classList.contains('is-open'));
+  const customizerOpen = Boolean(els.customizerModal?.classList.contains('is-open'));
+  const anyOpen = drawerOpen || customizerOpen;
+  if (els.modalBackdrop) {
+    els.modalBackdrop.classList.toggle('is-open', anyOpen);
+    els.modalBackdrop.setAttribute('aria-hidden', String(!anyOpen));
+  }
   document.body.classList.toggle('modal-open', anyOpen);
+};
+
+const bumpCartBadge = () => {
+  if (!els.headerCartCount) return;
+  els.headerCartCount.classList.remove('is-bumping');
+  void els.headerCartCount.offsetWidth;
+  els.headerCartCount.classList.add('is-bumping');
 };
 
 const applyStatusPill = (pillEl, status) => {
@@ -370,6 +382,7 @@ const addLineToCart = ({ itemId, breadStyleId, extrasIds = [], removedTags = [],
   savePersisted();
   renderMenu();
   renderCheckout();
+  bumpCartBadge();
   showToast(`${item.name} agregado al pedido`);
 };
 
@@ -566,14 +579,16 @@ const openCustomizer = (itemId) => {
   customizerState.qty = 1;
 
   renderCustomizer();
-  els.customizerModal.hidden = false;
+  els.customizerModal.classList.add('is-open');
+  els.customizerModal.setAttribute('aria-hidden', 'false');
   syncBackdrop();
   els.closeCustomizerBtn?.focus();
 };
 
 const closeCustomizer = () => {
   if (!els.customizerModal) return;
-  els.customizerModal.hidden = true;
+  els.customizerModal.classList.remove('is-open');
+  els.customizerModal.setAttribute('aria-hidden', 'true');
   syncBackdrop();
   if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
     lastFocusedEl.focus();
@@ -615,6 +630,7 @@ const populateStaticSelects = () => {
 
 const renderPaymentCards = () => {
   if (!els.paymentCards) return;
+  const checkSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   els.paymentCards.innerHTML = PAYMENT_METHODS.map((pm) => {
     const active = pm.id === state.paymentMethod;
     return `
@@ -623,7 +639,7 @@ const renderPaymentCards = () => {
           <strong style="display: block; font-size: 0.92rem;">${pm.label}</strong>
           <span style="font-size: 0.78rem; color: var(--text-secondary);">${pm.hint}</span>
         </div>
-        <span style="font-weight: 800; color: var(--accent-mustard);">${active ? '✓' : ''}</span>
+        <span style="color: var(--accent-mustard);">${active ? checkSvg : ''}</span>
       </button>
     `;
   }).join('');
@@ -830,7 +846,8 @@ const openDrawer = (targetStep = null) => {
   if (!els.cartDrawer) return;
   lastFocusedEl = document.activeElement;
   if (targetStep) state.step = targetStep;
-  els.cartDrawer.hidden = false;
+  els.cartDrawer.classList.add('is-open');
+  els.cartDrawer.setAttribute('aria-hidden', 'false');
   els.openCartBtn?.setAttribute('aria-expanded', 'true');
   renderCheckout();
   syncBackdrop();
@@ -839,7 +856,8 @@ const openDrawer = (targetStep = null) => {
 
 const closeDrawer = () => {
   if (!els.cartDrawer) return;
-  els.cartDrawer.hidden = true;
+  els.cartDrawer.classList.remove('is-open');
+  els.cartDrawer.setAttribute('aria-hidden', 'true');
   els.openCartBtn?.setAttribute('aria-expanded', 'false');
   syncBackdrop();
   if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
@@ -921,7 +939,7 @@ els.breadToggle?.addEventListener('click', (event) => {
   renderMenu();
 });
 
-els.menuGrid?.addEventListener('click', (event) => {
+const handleMenuOrBentoClick = (event) => {
   const custBtn = event.target.closest('[data-customize]');
   if (custBtn) {
     openCustomizer(custBtn.dataset.customize);
@@ -936,7 +954,10 @@ els.menuGrid?.addEventListener('click', (event) => {
   if (decBtn) {
     adjustQuickItemQty(decBtn.dataset.quickDec, -1);
   }
-});
+};
+
+els.menuGrid?.addEventListener('click', handleMenuOrBentoClick);
+els.destacadosSection?.addEventListener('click', handleMenuOrBentoClick);
 
 // Customizer modal events
 els.customizerBody?.addEventListener('click', (event) => {
@@ -994,14 +1015,14 @@ els.mobileCartBar?.addEventListener('click', () => openDrawer(1));
 els.closeCartBtn?.addEventListener('click', closeDrawer);
 
 els.modalBackdrop?.addEventListener('click', () => {
-  if (els.customizerModal && !els.customizerModal.hidden) closeCustomizer();
+  if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
   else closeDrawer();
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (els.customizerModal && !els.customizerModal.hidden) closeCustomizer();
-  else if (els.cartDrawer && !els.cartDrawer.hidden) closeDrawer();
+  if (els.customizerModal?.classList.contains('is-open')) closeCustomizer();
+  else if (els.cartDrawer?.classList.contains('is-open')) closeDrawer();
 });
 
 els.checkoutStepper?.addEventListener('click', (event) => {
@@ -1331,7 +1352,35 @@ els.mobileNav?.addEventListener('click', (event) => {
   }
 });
 
-// Reveal on scroll
+// Reveal on scroll + Scroll-Spy + Header shadow
+const updateHeaderScroll = () => {
+  if (!els.siteHeader) return;
+  els.siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+};
+window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+updateHeaderScroll();
+
+const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+const trackedSections = ['destacados', 'carta', 'historia', 'respaldo', 'ubicacion']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+
+if ('IntersectionObserver' in window && trackedSections.length > 0) {
+  const spyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeId = `#${entry.target.id}`;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+        });
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+  trackedSections.forEach((sec) => spyObserver.observe(sec));
+}
+
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(

@@ -29,6 +29,8 @@ tiaely/
 ├── .gitattributes              # Normalización LF y archivos binarios
 ├── .gitignore
 ├── .github/workflows/deploy.yml# Deploy automático a GitHub Pages
+├── design-system/
+│   └── MASTER.md               # Design System UI/UX Pro Max (WCAG AA+, tokens, checklist)
 ├── css/
 │   └── styles.css              # Sistema visual HD/4K responsivo (320px a 3840px)
 ├── js/

@@ -4,42 +4,44 @@
    ========================================================================== */
 
 :root {
-  --bg-base: #120e0c;
-  --bg-surface: #1c1512;
-  --bg-elevated: #261d19;
-  --bg-card-hover: #2e231e;
-  --bg-glass: rgba(18, 14, 12, 0.88);
+  color-scheme: dark;
+  --bg-base: #0e0b09;
+  --bg-surface: #17120f;
+  --bg-elevated: #211a16;
+  --bg-card-hover: #2b221d;
+  --bg-glass: rgba(14, 11, 9, 0.88);
 
   --accent-mustard: #f5b82e;
   --accent-mustard-hover: #ffc94d;
-  --accent-tomato: #e03c28;
-  --accent-avocado: #6ba347;
+  --accent-tomato: #e04632;
+  --accent-avocado: #6fa84b;
   --accent-whatsapp: #25d366;
 
   --text-primary: #faf3e8;
-  --text-secondary: #cbb9a8;
-  --text-muted: #988676;
+  --text-secondary: #d8c8b8;
+  --text-muted: #b7a596;
   --text-dark: #16100d;
 
-  --border-subtle: rgba(250, 243, 232, 0.1);
-  --border-specular: rgba(250, 243, 232, 0.16);
-  --border-warm: rgba(245, 184, 46, 0.3);
+  --border-subtle: rgba(250, 243, 232, 0.11);
+  --border-specular: rgba(250, 243, 232, 0.18);
+  --border-warm: rgba(245, 184, 46, 0.34);
 
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.46);
-  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.66);
 
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --container-max: 1280px;
   --header-height: 76px;
   --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-sheet: 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 1920px) {
@@ -247,6 +249,13 @@ textarea {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.site-header.is-scrolled {
+  background: rgba(14, 11, 9, 0.96);
+  border-bottom-color: var(--border-warm);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
 }
 
 .header-inner {
@@ -300,14 +309,51 @@ textarea {
 }
 
 .nav-links a {
+  position: relative;
+  padding: 0.45rem 0;
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color var(--transition);
 }
 
-.nav-links a:hover {
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-mustard);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
   color: var(--accent-mustard);
+}
+
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.editorial-italic {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-mustard);
+}
+
+@keyframes cartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.cart-badge.is-bumping {
+  animation: cartPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .header-actions {
@@ -795,11 +841,11 @@ textarea {
 .tab-btn {
   flex: 0 0 auto;
   scroll-snap-align: start;
-  min-height: 40px;
+  min-height: 44px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  padding: 0.55rem 1.05rem;
+  padding: 0.55rem 1.1rem;
   border-radius: var(--radius-pill);
   font-size: 0.87rem;
   font-weight: 700;
@@ -987,13 +1033,13 @@ textarea {
 }
 
 .customize-btn {
-  min-height: 36px;
+  min-height: 44px;
   border: 1px solid var(--border-subtle);
   background: rgba(250, 243, 232, 0.05);
   color: var(--text-secondary);
-  padding: 0.4rem 0.75rem;
+  padding: 0.45rem 0.88rem;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition);
@@ -1011,13 +1057,13 @@ textarea {
 }
 
 .qty-btn {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -1039,13 +1085,13 @@ textarea {
 }
 
 .add-btn {
-  min-height: 36px;
+  min-height: 44px;
   border: 1px solid var(--border-warm);
   background: rgba(245, 184, 46, 0.14);
   color: var(--accent-mustard);
-  padding: 0.42rem 0.9rem;
+  padding: 0.48rem 1rem;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition);
@@ -1293,19 +1339,142 @@ textarea {
 }
 
 /* ==========================================================================
-   Product Customizer Modal
+   Bento Grid Showcase ("Imperdibles de la Tía Eli")
+   ========================================================================== */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.bento-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-specular);
+  background: var(--bg-elevated);
+  min-height: 270px;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-warm);
+}
+
+.bento-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover img {
+  transform: scale(1.04);
+}
+
+.bento-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 11, 9, 0.18) 0%,
+    rgba(14, 11, 9, 0.65) 48%,
+    rgba(14, 11, 9, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.bento-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bento-tag {
+  align-self: flex-start;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(14, 11, 9, 0.88);
+  border: 1px solid var(--border-warm);
+  color: var(--accent-mustard);
+}
+
+.bento-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.bento-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.bento-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.bento-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent-mustard);
+}
+
+@media (min-width: 900px) {
+  .bento-grid {
+    grid-template-columns: 1.18fr 1fr;
+    grid-template-rows: repeat(2, minmax(250px, 1fr));
+  }
+  .bento-card--featured {
+    grid-row: span 2;
+    min-height: 520px;
+  }
+}
+
+/* ==========================================================================
+   Product Customizer Modal & Smooth Overlay Transitions
    ========================================================================== */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(8, 6, 5, 0.76);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
   z-index: 120;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-sheet), visibility var(--transition-sheet);
 }
 
-.modal-backdrop[hidden] {
-  display: none;
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .customizer-modal {
@@ -1319,19 +1488,30 @@ textarea {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(24px);
+  transition: opacity var(--transition-sheet), transform var(--transition-sheet), visibility var(--transition-sheet);
 }
 
-.customizer-modal[hidden] {
-  display: none;
+.customizer-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 @media (min-width: 640px) {
   .customizer-modal {
     inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -46%) scale(0.97);
     width: min(92vw, 520px);
     border: 1px solid var(--border-specular);
     border-radius: var(--radius-lg);
+  }
+  .customizer-modal.is-open {
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -1352,17 +1532,22 @@ textarea {
 }
 
 .close-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  font-size: 1.2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.close-btn:hover {
+  border-color: var(--border-warm);
+  background: var(--bg-card-hover);
 }
 
 .modal-body {
@@ -1438,10 +1623,16 @@ textarea {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: transform var(--transition-sheet), visibility var(--transition-sheet);
 }
 
-.cart-drawer[hidden] {
-  display: none;
+.cart-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }
 
 .checkout-stepper {
@@ -1884,16 +2075,43 @@ textarea {
   pointer-events: none;
 }
 
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .toast {
   padding: 0.78rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(28, 21, 18, 0.96);
+  background: rgba(23, 18, 15, 0.96);
   border: 1px solid var(--border-warm);
   color: var(--text-primary);
   font-size: 0.85rem;
   font-weight: 700;
   text-align: center;
   box-shadow: var(--shadow-md);
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (pointer: coarse) {
+  .qty-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .mode-btn,
+  .bread-btn,
+  .step-pill,
+  .bill-chip,
+  .upsell-chip,
+  .search-clear {
+    min-height: 44px;
+  }
 }
 
 /* ==========================================================================

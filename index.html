@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/styles.css" />
@@ -103,6 +103,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#destacados">Imperdibles</a>
         <a href="#carta">La Carta</a>
         <a href="#historia">Nuestro Sello</a>
         <a href="#respaldo">Opiniones</a>
@@ -147,9 +148,10 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden>
+      <a href="#destacados">Imperdibles</a>
       <a href="#carta">La Carta</a>
       <a href="#historia">Nuestro Sello</a>
-      <a href="#respaldo">4,7 ★ en Google</a>
+      <a href="#respaldo">4,7 en Google</a>
       <a href="#ubicacion">Horarios y Mapa</a>
       <a href="tel:+56956309478">Llamar: +56 9 5630 9478</a>
     </nav>
@@ -161,12 +163,17 @@
       <div class="container hero-grid">
         <div>
           <div class="hero-badges">
-            <span class="chip-badge chip-badge--gold">★ 4,7 en Google · 18 opiniones</span>
+            <span class="chip-badge chip-badge--gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              4,7 en Google · 18 opiniones
+            </span>
             <span class="chip-badge chip-badge--night">Trasnoche Vie &amp; Sáb hasta 04:00 AM</span>
           </div>
 
           <h1 class="hero-title">
-            El bajón de <span class="highlight">La Campiña</span>, recién salido y al estilo talquino.
+            El bajón de <span class="editorial-italic">La Campiña</span>, recién salido y al estilo talquino.
           </h1>
 
           <p class="hero-lead">
@@ -230,6 +237,7 @@
               alt="Completo italiano estilo talquino recién preparado con palta, tomate y mayonesa casera"
               width="1376"
               height="768"
+              fetchpriority="high"
               decoding="async"
             />
             <div class="hero-floating-card">
@@ -240,6 +248,89 @@
               <a class="btn btn-sm btn-ghost" href="#ubicacion">Cómo llegar</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid: Imperdibles de la Tía Eli -->
+    <section id="destacados" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Los más pedidos en Calle Nueve Oriente</span>
+          <h2 class="section-title">Imperdibles de <span class="editorial-italic">la Tía Eli</span></h2>
+          <p class="section-desc">
+            Selección directa de la plancha y el vapor. Agrégalos al tiro en un toque o personaliza a tu gusto.
+          </p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <article class="bento-card bento-card--featured">
+            <img
+              src="./assets/hero-completo.jpg"
+              alt="Completo Italiano estilo talquino con abundante palta, tomate y mayo casera"
+              loading="lazy"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-tag">Favorito de La Campiña</span>
+              <h3 class="bento-title">Completo Italiano Talquino</h3>
+              <p class="bento-desc">
+                Pan tibio al vapor, vienesa jugosa, abundante palta fresca molida, tomate picado y nuestra mayo casera.
+              </p>
+              <div class="bento-footer">
+                <span class="bento-price tabular">$2.000</span>
+                <div class="card-actions">
+                  <button class="customize-btn" type="button" data-customize="completo-italiano">Personalizar</button>
+                  <button class="btn btn-primary btn-sm" type="button" data-quick-inc="completo-italiano">+ Agregar</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <img
+              src="./assets/menu-churrasco.jpg"
+              alt="Churrasco Italiano chileno a la plancha"
+              loading="lazy"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-tag">A la plancha</span>
+              <h3 class="bento-title">Churrasco Italiano</h3>
+              <p class="bento-desc">Láminas de carne jugosa, palta cremosa, tomate y mayo casera en pan tibio.</p>
+              <div class="bento-footer">
+                <span class="bento-price tabular">$4.200</span>
+                <button class="btn btn-primary btn-sm" type="button" data-quick-inc="churrasco-italiano">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <img
+              src="./assets/menu-promos.jpg"
+              alt="Combo Dúo Trasnoche con completos, salchipapas y bebida familiar"
+              loading="lazy"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-tag">Para compartir</span>
+              <h3 class="bento-title">Combo Dúo Trasnoche</h3>
+              <p class="bento-desc">2 Completos Italianos + 1 Salchipapas Tía Eli + 1 bebida familiar 1.5 L.</p>
+              <div class="bento-footer">
+                <span class="bento-price tabular">$9.500</span>
+                <button class="btn btn-primary btn-sm" type="button" data-quick-inc="combo-duo-trasnoche">+ Agregar</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -287,7 +378,11 @@
               </svg>
               <label for="menu-search" class="sr-only">Buscar en la carta</label>
               <input id="menu-search" type="search" placeholder="Buscar completo, churrasco, promo, papas..." autocomplete="off" />
-              <button id="menu-search-clear" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+              <button id="menu-search-clear" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
             </div>
 
             <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorías del menú"></div>
@@ -545,7 +640,7 @@
   </button>
 
   <!-- Backdrop compartido -->
-  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
 
   <!-- Modal Personalizador de Producto -->
   <section
@@ -554,14 +649,18 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="customizer-title"
-    hidden
+    aria-hidden="true"
   >
     <div class="modal-header">
       <div>
         <h2 id="customizer-title">Personalizar producto</h2>
         <div id="customizer-subtitle" style="font-size: 0.82rem; color: var(--text-secondary);"></div>
       </div>
-      <button id="close-customizer-btn" class="close-btn" type="button" aria-label="Cerrar personalizador">×</button>
+      <button id="close-customizer-btn" class="close-btn" type="button" aria-label="Cerrar personalizador">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
 
     <div id="customizer-body" class="modal-body"></div>
@@ -585,11 +684,15 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="cart-drawer-title"
-    hidden
+    aria-hidden="true"
   >
     <div class="modal-header">
       <h2 id="cart-drawer-title">Tu Pedido Automatizado</h2>
-      <button id="close-cart-btn" class="close-btn" type="button" aria-label="Cerrar pedido">×</button>
+      <button id="close-cart-btn" class="close-btn" type="button" aria-label="Cerrar pedido">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
 
     <div id="checkout-stepper" class="checkout-stepper" aria-label="Pasos del pedido">
